@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant">
   <head>
-    <meta charset="utf-8" />
+<meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="description" content="未來之書 Future Book China — 探索 UFO 預言、中國預言、西方預言、宇宙架構與人類未來的中文星空書房。" data-en-content="Future Book China — a starlit reading room on UFO prophecy, Chinese prophecy, Western prophecy, the architecture of the universe and the future of humanity." data-ja-content="Future Book China — UFO預言・中国預言・西洋預言、宇宙の構造と人類の未来をめぐる、星空の書斎。" data-ko-content="Future Book China — UFO 예언, 중국 예언, 서양 예언, 우주의 구조와 인류의 미래를 다루는 별빛 서재." data-es-content="Future Book China — una biblioteca estelar sobre profecía ovni, profecía china, profecía occidental, la arquitectura del universo y el futuro de la humanidad." data-fr-content="Future Book China — une bibliothèque stellaire sur la prophétie ovni, la prophétie chinoise, la prophétie occidentale, l'architecture de l'univers et l'avenir de l'humanité." data-ru-content="Future Book China — звёздная читальня о пророчествах об НЛО, китайских и западных пророчествах, устройстве Вселенной и будущем человечества." data-ar-content="Future Book China — مكتبة سماوية عن نبوءات الأطباق الطائرة، والنبوءات الصينية والغربية، وبنية الكون، ومستقبل البشرية." data-vi-content="Future Book China — một thư phòng dưới ánh sao về lời tiên tri UFO, tiên tri Trung Hoa, tiên tri phương Tây, cấu trúc vũ trụ và tương lai nhân loại." data-id-content="Future Book China — ruang baca di bawah bintang tentang nubuat UFO, nubuat Tiongkok, nubuat Barat, struktur alam semesta, dan masa depan umat manusia." />
@@ -11,10 +11,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
     <style>
-      button, [role="button"], select, summary { min-height: 2.25rem; }
+      /* Phone tap targets: at least 32px tall. */
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      /* The phone host's bottom bar covers the end of the page. */
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
-    </style>
-    <style>
+
       :root{
         --bg:#04060f;
         --bg-2:#080c1d;
@@ -23,8 +24,8 @@
         --line:rgba(232,179,75,.22);
         --line-soft:rgba(148,163,199,.16);
         --ink:#ece8db;
-        --ink-dim:#a7aec2;
-        --ink-faint:#7c8499;
+        --ink-dim:#aab1c4;
+        --ink-faint:#7f879c;
         --gold:#e8b34b;
         --gold-soft:#f3cd7e;
         --ember:#ff8a3c;
@@ -34,14 +35,14 @@
         --serif:"Noto Serif TC", "Songti TC", serif;
         --sans:"Noto Sans TC", "PingFang TC", system-ui, sans-serif;
         --latin:"Cormorant Garamond", "Noto Serif TC", serif;
-        --wrap:1120px;
+        --wrap:1140px;
       }
       *{box-sizing:border-box}
       html{scroll-behavior:smooth}
       @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
       body{
         margin:0; background:var(--bg); color:var(--ink);
-        font-family:var(--sans); font-size:16.5px; line-height:1.85;
+        font-family:var(--sans); font-size:17px; line-height:1.9;
         -webkit-font-smoothing:antialiased; overflow-x:hidden;
       }
       #stars{position:fixed; inset:0; z-index:0; pointer-events:none}
@@ -53,26 +54,27 @@
           radial-gradient(60rem 34rem at 55% 115%, rgba(160,90,20,.10), transparent 60%);
       }
       main, header.site, footer.site{position:relative; z-index:1}
-      .wrap{max-width:var(--wrap); margin:0 auto; padding:0 22px}
+      .wrap{max-width:var(--wrap); margin:0 auto; padding:0 24px}
       a{color:var(--gold-soft)}
       ::selection{background:rgba(232,179,75,.35)}
+      img{max-width:100%}
 
       /* ---------- top nav ---------- */
       header.site{
         position:sticky; top:0; z-index:20;
         backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-        background:rgba(4,6,15,.78);
+        background:rgba(4,6,15,.8);
         border-bottom:1px solid var(--line-soft);
       }
-      .nav{display:flex; align-items:center; gap:8px; min-height:60px; flex-wrap:wrap; padding-top:6px; padding-bottom:6px}
+      .nav{display:flex; align-items:center; gap:8px; min-height:64px; flex-wrap:wrap; padding-top:8px; padding-bottom:8px}
       .brand{display:flex; align-items:baseline; gap:10px; text-decoration:none; margin-right:auto; padding:6px 4px}
       .brand .zh{font-family:var(--serif); font-weight:900; font-size:20px; letter-spacing:.14em; color:var(--ink)}
       .brand .zh em{font-style:normal; color:var(--gold)}
       .brand .en{font-family:var(--latin); font-size:13px; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-faint)}
-      nav.links{display:flex; flex-wrap:wrap; gap:2px}
+      nav.links{display:flex; flex-wrap:wrap; align-items:center; gap:2px}
       nav.links a{
         color:var(--ink-dim); text-decoration:none; font-size:14.5px; font-weight:500;
-        padding:9px 12px; border-radius:999px; line-height:1.2;
+        padding:9px 12px; border-radius:999px; line-height:1.3;
       }
       nav.links a:hover{color:var(--gold-soft); background:rgba(232,179,75,.08)}
       nav.links a.origin{
@@ -82,46 +84,46 @@
       nav.links a.origin:hover{filter:brightness(1.07); color:#1a1206}
 
       /* ---------- hero ---------- */
-      .hero{padding:64px 0 30px}
-      .hero-grid{display:grid; grid-template-columns:1.12fr .88fr; gap:52px; align-items:center}
+      .hero{padding:88px 0 40px}
+      .hero-grid{display:grid; grid-template-columns:1.12fr .88fr; gap:56px; align-items:center}
       .hero .over{
         font-family:var(--latin); letter-spacing:.34em; text-transform:uppercase;
-        font-size:13px; color:var(--gold); margin:0 0 18px;
+        font-size:13px; color:var(--gold); margin:0 0 20px;
         display:flex; align-items:center; gap:14px;
       }
       .hero .over::before{content:""; width:38px; height:1px; background:var(--gold); opacity:.7}
       h1{
         font-family:var(--serif); font-weight:900; margin:0;
-        font-size:clamp(52px, 9vw, 96px); line-height:1.08; letter-spacing:.06em;
+        font-size:clamp(54px, 9vw, 98px); line-height:1.1; letter-spacing:.06em;
       }
       h1 .future{color:var(--gold); text-shadow:0 0 34px rgba(232,179,75,.35)}
       .hero .latin-title{
         font-family:var(--latin); font-size:clamp(19px,2.6vw,26px);
-        letter-spacing:.3em; text-transform:uppercase; color:var(--ink-dim); margin:16px 0 0;
+        letter-spacing:.3em; text-transform:uppercase; color:var(--ink-dim); margin:18px 0 0;
       }
-      .hero .lede{font-size:18px; color:var(--ink-dim); margin:26px 0 0; max-width:34em}
+      .hero .lede{font-size:18.5px; line-height:1.95; color:var(--ink-dim); margin:28px 0 0; max-width:68ch}
       .hero .lede strong{color:var(--ink); font-weight:700}
-      .cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:32px}
+      .cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:34px}
       .btn{
         display:inline-flex; align-items:center; gap:9px; text-decoration:none;
-        font-weight:700; font-size:15.5px; padding:13px 24px; border-radius:999px; line-height:1.2;
+        font-weight:700; font-size:15.5px; padding:13px 24px; border-radius:999px; line-height:1.3;
         border:1px solid transparent; cursor:pointer; font-family:var(--sans);
       }
       .btn-gold{background:linear-gradient(180deg, var(--gold-soft), var(--gold)); color:#1c1305}
       .btn-gold:hover{filter:brightness(1.08)}
       .btn-ghost{background:rgba(11,17,40,.5); color:var(--ink); border-color:var(--line)}
       .btn-ghost:hover{border-color:var(--gold); color:var(--gold-soft)}
-      .sns-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-top:14px}
+      .sns-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-top:16px}
       .sns-row a{
         display:inline-flex; align-items:center; padding:7px 14px; border-radius:999px;
         border:1px solid var(--line-soft); background:rgba(11,17,40,.35); color:var(--ink-dim);
-        text-decoration:none; font-size:13px; letter-spacing:.02em;
+        text-decoration:none; font-size:13px; letter-spacing:.02em; line-height:1.4;
         transition:color .2s, border-color .2s;
       }
       .sns-row a:hover{color:var(--gold-soft); border-color:var(--gold)}
-      .hero-meta{display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:34px; color:var(--ink-faint); font-size:13.5px}
+      .hero-meta{display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:36px; color:var(--ink-faint); font-size:13.5px}
       .hero-meta span{display:inline-flex; align-items:center; gap:8px}
-      .hero-meta i{width:5px; height:5px; border-radius:50%; background:var(--gold); display:inline-block}
+      .hero-meta i{width:5px; height:5px; border-radius:50%; background:var(--gold); display:inline-block; flex:none}
       .hero-figure{margin:0; position:relative}
       .hero-figure .frame{
         border-radius:170px 170px 18px 18px; overflow:hidden;
@@ -130,46 +132,49 @@
       }
       .hero-figure img{display:block; width:100%; height:auto; aspect-ratio:4/5.1; object-fit:cover}
       .hero-figure figcaption{
-        margin-top:14px; text-align:center; color:var(--ink-faint); font-size:13px; letter-spacing:.12em;
+        margin-top:16px; text-align:center; color:var(--ink-faint); font-size:13px; letter-spacing:.12em; line-height:1.7;
       }
 
       /* ---------- verse band ---------- */
       .verse{
-        margin:58px 0 0; border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft);
+        margin:72px 0 0; border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft);
         background:linear-gradient(180deg, rgba(232,179,75,.045), rgba(232,179,75,0));
-        padding:40px 0 44px; text-align:center;
+        padding:52px 0 56px; text-align:center;
       }
       .verse p{
-        font-family:var(--serif); font-size:clamp(19px,3vw,25px); line-height:2.1; margin:0 auto; max-width:44em;
+        font-family:var(--serif); font-size:clamp(19px,3vw,25px); line-height:2.15; margin:0 auto; max-width:68ch;
         color:var(--sage);
       }
-      .verse .from{margin-top:16px; color:var(--ink-faint); font-size:13px; letter-spacing:.24em}
+      .verse .from{margin-top:20px; color:var(--ink-faint); font-size:13px; letter-spacing:.24em}
 
       /* ---------- sections ---------- */
-      section.block{padding:78px 0 8px}
-      .sec-head{max-width:46em; margin-bottom:38px}
+      section.block{padding:112px 0 12px}
+      .sec-head{margin-bottom:52px}
       .sec-head .no{
-        font-family:var(--latin); color:var(--gold); letter-spacing:.3em; font-size:13px; text-transform:uppercase;
-        display:flex; align-items:center; gap:14px; margin:0 0 14px;
+        font-family:var(--latin); color:var(--gold); letter-spacing:.32em; font-size:14px; text-transform:uppercase;
+        display:flex; align-items:center; gap:16px; margin:0 0 18px;
       }
-      .sec-head .no::after{content:""; flex:0 0 54px; height:1px; background:var(--line)}
-      h2{font-family:var(--serif); font-weight:900; font-size:clamp(30px,4.6vw,42px); line-height:1.3; margin:0; letter-spacing:.04em}
-      .sec-head p{color:var(--ink-dim); margin:16px 0 0; font-size:16.5px}
+      .sec-head .no::after{content:""; flex:0 0 64px; height:1px; background:var(--line)}
+      h2{font-family:var(--serif); font-weight:900; font-size:clamp(34px,5vw,50px); line-height:1.35; margin:0; letter-spacing:.04em}
+      .sec-head p{color:var(--ink-dim); margin:20px 0 0; font-size:17px; line-height:1.95; max-width:68ch}
 
-      /* meaning rows */
-      .meaning{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid var(--line-soft); border-radius:18px; overflow:hidden; background:rgba(8,12,29,.66)}
-      .meaning article{padding:30px 28px 34px; border-left:1px solid var(--line-soft)}
-      .meaning article:first-child{border-left:none}
-      .meaning .num{font-family:var(--latin); font-size:34px; color:var(--gold); line-height:1}
-      .meaning h3{font-family:var(--serif); font-size:20px; margin:14px 0 10px; letter-spacing:.05em}
-      .meaning p{color:var(--ink-dim); font-size:15px; margin:0; line-height:1.9}
+      /* meaning cards */
+      .meaning{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+      .meaning article{
+        background:linear-gradient(170deg, rgba(17,23,48,.85), rgba(8,12,29,.85));
+        border:1px solid var(--line-soft); border-radius:18px;
+        padding:36px 30px 40px;
+      }
+      .meaning .num{font-family:var(--latin); font-size:36px; color:var(--gold); line-height:1}
+      .meaning h3{font-family:var(--serif); font-size:21px; margin:18px 0 12px; letter-spacing:.05em; line-height:1.5}
+      .meaning p{color:var(--ink-dim); font-size:15.5px; margin:0; line-height:1.95}
 
-      /* ---------- tabs ---------- */
-      .tabbar{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:26px}
+      /* ---------- tabs: three traditions ---------- */
+      .tabbar{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px}
       .tab{
         appearance:none; border:1px solid var(--line-soft); background:rgba(11,17,40,.6);
         color:var(--ink-dim); font-family:var(--serif); font-weight:700; font-size:17px; letter-spacing:.08em;
-        padding:12px 26px; border-radius:999px; cursor:pointer; line-height:1.25;
+        padding:12px 26px; border-radius:999px; cursor:pointer; line-height:1.3;
       }
       .tab small{font-family:var(--latin); font-weight:500; letter-spacing:.14em; font-size:11.5px; display:block; color:var(--ink-faint); margin-top:2px}
       .tab[aria-selected="true"]{
@@ -178,86 +183,133 @@
       }
       .tab[aria-selected="true"] small{color:rgba(255,240,220,.85)}
       .panel{display:none}
-      .panel.active{display:block}
-      .panel-grid{display:grid; grid-template-columns:.92fr 1.08fr; gap:40px; align-items:start}
+      .panel.active{
+        display:block;
+        background:linear-gradient(170deg, rgba(14,19,42,.88), rgba(8,12,29,.88));
+        border:1px solid var(--line-soft); border-radius:22px;
+        padding:40px;
+      }
+      .panel-grid{display:grid; grid-template-columns:.92fr 1.08fr; gap:44px; align-items:start}
       .panel figure{margin:0}
       .panel figure .ph{border-radius:16px; overflow:hidden; border:1px solid var(--line-soft)}
       .panel figure img{display:block; width:100%; height:auto; aspect-ratio:3/2.1; object-fit:cover}
-      .panel figure figcaption{color:var(--ink-faint); font-size:13px; margin-top:12px; letter-spacing:.06em}
-      .panel h3{font-family:var(--serif); font-size:24px; margin:2px 0 12px; letter-spacing:.04em}
-      .panel .intro{color:var(--ink-dim); margin:0 0 8px}
-      .topic-list{list-style:none; margin:20px 0 0; padding:0}
-      .topic-list li{border-top:1px solid var(--line-soft); padding:16px 2px}
+      .panel figure figcaption{color:var(--ink-faint); font-size:13.5px; margin-top:14px; letter-spacing:.04em; line-height:1.8}
+      .panel h3{font-family:var(--serif); font-size:26px; margin:2px 0 14px; letter-spacing:.04em; line-height:1.45}
+      .panel .intro{color:var(--ink-dim); margin:0 0 8px; line-height:1.95; max-width:68ch}
+      .topic-list{list-style:none; margin:22px 0 0; padding:0}
+      .topic-list li{border-top:1px solid var(--line-soft); padding:18px 2px}
       .topic-list li:last-child{border-bottom:1px solid var(--line-soft)}
-      .topic-list b{font-family:var(--serif); font-size:16.5px; letter-spacing:.04em; color:var(--ink); display:block}
-      .topic-list span{color:var(--ink-dim); font-size:14.5px; display:block; margin-top:3px; line-height:1.8}
-      .era{font-family:var(--latin); color:var(--gold); font-size:12.5px; letter-spacing:.18em; text-transform:uppercase}
+      .topic-list b{font-family:var(--serif); font-size:17px; letter-spacing:.04em; color:var(--ink); display:block; line-height:1.6}
+      .topic-list span{color:var(--ink-dim); font-size:15px; display:block; margin-top:4px; line-height:1.9}
+      .topic-list .era, .era{font-family:var(--latin); color:var(--gold); font-size:12.5px; letter-spacing:.18em; text-transform:uppercase; margin-top:0}
 
       /* ---------- featured reading ---------- */
       .feature{
-        border:1px solid var(--line); border-radius:20px; overflow:hidden;
-        background:linear-gradient(160deg, rgba(24,20,52,.85), rgba(8,12,29,.9));
+        border:1px solid var(--line); border-radius:22px; overflow:hidden;
+        background:linear-gradient(160deg, rgba(24,20,52,.85), rgba(8,12,29,.92));
       }
-      .feature-in{padding:38px 40px 42px}
+      .feature-in{padding:48px 48px 52px}
       .feature .tag{
         display:inline-block; font-size:12.5px; letter-spacing:.22em; color:var(--gold-soft);
-        border:1px solid var(--line); border-radius:999px; padding:5px 14px; margin-bottom:18px;
+        border:1px solid var(--line); border-radius:999px; padding:5px 14px; margin-bottom:20px; line-height:1.5;
       }
-      .feature h3{font-family:var(--serif); font-size:clamp(24px,3.4vw,32px); margin:0 0 8px; letter-spacing:.04em}
-      .feature .when{color:var(--ink-faint); font-size:14px; margin:0 0 20px}
-      .feature .summary{color:var(--ink-dim); max-width:52em; margin:0}
-      .signs{list-style:none; margin:30px 0 0; padding:0; counter-reset:sign}
+      .feature h3{font-family:var(--serif); font-size:clamp(26px,3.6vw,34px); margin:0 0 10px; letter-spacing:.04em; line-height:1.45}
+      .feature .when{color:var(--ink-faint); font-size:14px; margin:0 0 22px}
+      .feature .summary{color:var(--ink-dim); max-width:68ch; margin:0; line-height:1.95}
+      .signs{list-style:none; margin:34px 0 0; padding:0; counter-reset:sign}
       .signs li{
-        display:grid; grid-template-columns:52px 1fr; gap:18px; padding:20px 0; border-top:1px solid var(--line-soft);
+        display:grid; grid-template-columns:52px 1fr; gap:20px; padding:24px 0; border-top:1px solid var(--line-soft);
       }
       .signs li::before{
         counter-increment:sign; content:counter(sign, cjk-ideographic);
         font-family:var(--serif); font-weight:900; color:var(--gold); font-size:20px;
         width:44px; height:44px; border:1px solid var(--line); border-radius:50%;
-        display:flex; align-items:center; justify-content:center;
+        display:flex; align-items:center; justify-content:center; line-height:1;
       }
-      .signs b{font-family:var(--serif); font-size:17.5px; display:block; letter-spacing:.04em}
-      .signs p{color:var(--ink-dim); font-size:15px; margin:4px 0 0; line-height:1.85}
+      .signs b{font-family:var(--serif); font-size:18px; display:block; letter-spacing:.04em; line-height:1.6}
+      .signs p{color:var(--ink-dim); font-size:15.5px; margin:5px 0 0; line-height:1.95; max-width:68ch}
 
       /* ---------- oracle ---------- */
       .oracle{
-        text-align:center; border:1px solid var(--line-soft); border-radius:20px;
+        text-align:center; border:1px solid var(--line-soft); border-radius:22px;
         background:radial-gradient(34rem 16rem at 50% -20%, rgba(232,179,75,.13), transparent 65%), rgba(8,12,29,.7);
-        padding:48px 26px 52px;
+        padding:60px 28px 64px;
       }
-      .oracle .mark{font-family:var(--serif); color:var(--gold); font-size:26px; letter-spacing:.5em; margin:0; text-indent:.5em}
+      .oracle .mark{font-family:var(--serif); color:var(--gold); font-size:27px; letter-spacing:.5em; margin:0; text-indent:.5em; line-height:1.5}
       .oracle blockquote{
-        font-family:var(--serif); font-size:clamp(21px,3.4vw,29px); line-height:1.9; margin:26px auto 8px; max-width:30em; min-height:2.6em;
+        font-family:var(--serif); font-size:clamp(22px,3.4vw,30px); line-height:1.95; margin:30px auto 10px; max-width:68ch; min-height:2.6em;
       }
-      .oracle .hint{color:var(--ink-faint); font-size:13.5px; margin:0 0 26px}
+      .oracle .hint{color:var(--ink-faint); font-size:14px; margin:0 0 28px}
 
       /* ---------- media & books ---------- */
-      .two-col{display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:start}
+      .two-col{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start}
       .watch-list{list-style:none; margin:0; padding:0}
-      .watch-list li{border-top:1px solid var(--line-soft); padding:18px 2px}
+      .watch-list li{border-top:1px solid var(--line-soft); padding:20px 2px}
       .watch-list li:last-child{border-bottom:1px solid var(--line-soft)}
-      .watch-list b{font-family:var(--serif); font-size:17px; display:block; letter-spacing:.04em}
-      .watch-list span{color:var(--ink-dim); font-size:14.5px}
-      .shelf{list-style:none; margin:0; padding:0; display:grid; gap:0}
+      .watch-list b{font-family:var(--serif); font-size:17.5px; display:block; letter-spacing:.04em; line-height:1.6}
+      .watch-list span{color:var(--ink-dim); font-size:15px; line-height:1.9; display:block; margin-top:3px}
+      .shelf{list-style:none; margin:0; padding:0; display:grid; gap:14px}
       .shelf li{
-        display:grid; grid-template-columns:10px 1fr auto; gap:16px; align-items:baseline;
-        padding:15px 4px; border-top:1px solid var(--line-soft);
+        display:grid; grid-template-columns:10px 1fr auto; gap:18px; align-items:center;
+        padding:20px 22px;
+        background:linear-gradient(170deg, rgba(17,23,48,.85), rgba(8,12,29,.85));
+        border:1px solid var(--line-soft); border-radius:16px;
       }
-      .shelf li:last-child{border-bottom:1px solid var(--line-soft)}
-      .shelf .spine{width:8px; height:26px; border-radius:3px; align-self:center}
-      .shelf b{font-family:var(--serif); font-size:16.5px; letter-spacing:.05em}
-      .shelf small{display:block; color:var(--ink-faint); font-size:13px; font-family:var(--sans)}
+      .shelf .spine{width:8px; height:34px; border-radius:3px}
+      .shelf b{font-family:var(--serif); font-size:17px; letter-spacing:.05em; line-height:1.55; display:block}
+      .shelf small{display:block; color:var(--ink-faint); font-size:13.5px; font-family:var(--sans); line-height:1.7; margin-top:2px}
       .shelf .yr{font-family:var(--latin); color:var(--ink-faint); font-size:14px; letter-spacing:.1em; white-space:nowrap}
 
       /* ---------- outro / footer ---------- */
-      .outro{text-align:center; padding:84px 0 26px}
-      .outro .big{font-family:var(--serif); font-weight:900; font-size:clamp(26px,4.4vw,38px); line-height:1.6; margin:0 auto; max-width:22em}
+      .outro{text-align:center; padding:110px 0 30px}
+      .outro .big{font-family:var(--serif); font-weight:900; font-size:clamp(27px,4.4vw,40px); line-height:1.65; margin:0 auto; max-width:24em}
       .outro .big em{font-style:normal; color:var(--gold)}
-      footer.site{border-top:1px solid var(--line-soft); margin-top:56px; padding:30px 0 40px}
-      .foot{display:flex; flex-wrap:wrap; gap:14px 30px; align-items:center; justify-content:space-between; color:var(--ink-faint); font-size:13.5px}
+      .outro .cta-row{justify-content:center}
+      footer.site{border-top:1px solid var(--line-soft); margin-top:64px; padding:34px 0 44px}
+      .foot{display:flex; flex-wrap:wrap; gap:14px 30px; align-items:center; justify-content:space-between; color:var(--ink-faint); font-size:13.5px; line-height:1.8}
       .foot a{color:var(--ink-dim); text-decoration:none; padding:8px 2px}
       .foot a:hover{color:var(--gold-soft)}
       .foot-social{display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px 14px}
+      /* footer social links: one brand color each, tuned for the dark starfield */
+      .foot-social a.s-youtube{color:#ff5147}
+      .foot-social a.s-facebook{color:#6ea8ff}
+      .foot-social a.s-x{color:#e8ebf0}
+      .foot-social a.s-threads{color:#c3b2ff}
+      .foot-social a.s-instagram{
+        background:linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #a24bd8);
+        -webkit-background-clip:text; background-clip:text;
+        -webkit-text-fill-color:transparent; color:#ee2a7b;
+      }
+      .foot-social a.s-tiktok{color:#2fe6dd}
+      .foot-social a.s-douyin{color:#ffffff; background:#101018; border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:2px 10px}
+      .foot-social a.s-bilibili{color:#fb8fb3}
+      .foot-social a.s-xiaohongshu{color:#ff7d92}
+      .foot-social a.s-blog{color:#ffa040}
+      .foot-social a.s-ameblo{color:#5fd68f}
+      .foot-social a.s-naver{color:#2fe673}
+      .foot-social a.s-email{color:#f3cd7e}
+      .foot-social a:hover{filter:brightness(1.3)}
+      /* media-section social links (under 多語言未來): one brand color each, same palette as the footer */
+      .sns-row a.s-facebook{color:#6ea8ff}
+      .sns-row a.s-x{color:#e8ebf0}
+      .sns-row a.s-threads{color:#c3b2ff}
+      .sns-row a.s-instagram{
+        background:linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #a24bd8);
+        -webkit-background-clip:text; background-clip:text;
+        -webkit-text-fill-color:transparent; color:#ee2a7b;
+      }
+      .sns-row a.s-tiktok{color:#2fe6dd}
+      .sns-row a.s-douyin{color:#ffffff; background:#101018; border-color:rgba(255,255,255,.35)}
+      .sns-row a.s-bilibili{color:#fb8fb3}
+      .sns-row a.s-xiaohongshu{color:#ff7d92}
+      .sns-row a.s-blog{color:#ffa040}
+      .sns-row a.s-ameblo{color:#5fd68f}
+      .sns-row a.s-naver{color:#2fe673}
+      .sns-row a.s-email{color:#f3cd7e}
+      .sns-row a.s-origin{color:#f3cd7e}
+      .sns-row a.s-simplified{color:#8fd6a4}
+      .sns-row a:hover{filter:brightness(1.3)}
+      #community{scroll-margin-top:84px}
 
       /* ---------- language switch ---------- */
       .lang-switch{
@@ -270,8 +322,8 @@
       .lang-btn{
         appearance:none; -webkit-appearance:none; border:none; background:transparent;
         font-family:var(--latin); font-weight:600; font-size:12.5px; letter-spacing:.02em;
-        padding:6px 8px; border-radius:999px; cursor:pointer; line-height:1.25;
-        color:var(--ink-dim);
+        padding:6px 8px; border-radius:999px; cursor:pointer; line-height:1.3;
+        color:var(--ink-dim); flex:none;
       }
       .lang-btn:hover{color:var(--gold-soft); background:rgba(232,179,75,.14)}
       .lang-btn[aria-pressed="true"]{
@@ -279,7 +331,7 @@
       }
       html[lang="ja"] .lang-btn, html[lang="ko"] .lang-btn, html[lang="zh-Hant"] .lang-btn{letter-spacing:0}
 
-      /* ---------- Japanese / Korean typography ---------- */
+/* ---------- Japanese / Korean typography ---------- */
       html[lang="ja"]{
         --serif:"Noto Serif JP", "Noto Serif TC", serif;
         --sans:"Noto Sans JP", "Noto Sans TC", system-ui, sans-serif;
@@ -373,52 +425,19 @@
         .feature-in{padding:28px 22px 32px}
         .brand .en{display:none}
       }
-    </style>
-  
-    <style>
-      /* --- 重新排版：留白、行距與層級 --- */
-      :root{ --wrap: 1080px; }
-      body{ font-size: 17px; line-height: 1.9; }
-      main .wrap, .wrap{ max-width: var(--wrap); }
-      section.block{ padding: 96px 0; }
-      section.block h2{
-        font-size: clamp(30px, 4.5vw, 44px);
-        line-height: 1.25; letter-spacing: .06em;
-        margin: 0 0 14px;
-      }
-      section.block h2 + p, .block .lede{
-        max-width: 68ch; font-size: 18px; line-height: 1.9;
-        margin: 0 0 36px; color: var(--ink-dim);
-      }
-      section.block h3{
-        font-size: 21px; line-height: 1.5;
-        margin: 0 0 10px; letter-spacing: .04em;
-      }
-      section.block p{ max-width: 68ch; line-height: 1.95; margin: 0 0 1.15em; }
-      .block .cards, .block .grid, .traditions, .books{
-        display: grid; gap: 20px;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      }
-      .block article, .block .card, .feature, .book{
-        background: var(--panel); border: 1px solid var(--line-soft);
-        border-radius: 18px; padding: 26px 26px 22px;
-      }
-      .chapter-label, .kicker{
-        letter-spacing: .28em; font-size: 13px; color: var(--gold);
-        text-transform: uppercase; margin-bottom: 12px;
-      }
-      header.site nav.links{ gap: 4px; }
-      header.site nav.links a{ padding: 9px 13px; }
-      @media (max-width: 699px){
-        body{ font-size: 16.5px; line-height: 1.9; }
-        section.block{ padding: 64px 0; }
-        .wrap{ padding: 0 20px; }
-        section.block h2{ font-size: 30px; }
-        .block article, .block .card, .feature, .book{ padding: 20px; }
+    
+      /* ---------- small screens: breathing room ---------- */
+      @media (max-width:900px){
+        section.block{padding:76px 0 8px}
+        .hero{padding:52px 0 30px}
+        .panel.active{padding:26px 20px 30px}
+        .oracle{padding:44px 20px 48px}
+        .outro{padding:76px 0 24px}
       }
     </style>
   </head>
   <body>
+
     <canvas id="stars" aria-hidden="true"></canvas>
     <div class="nebula" aria-hidden="true"></div>
 
@@ -434,8 +453,7 @@
           <a href="#kryon" data-en="Featured Reading" data-ja="精選読書" data-ko="추천 읽기" data-es="Lecturas" data-fr="Lectures" data-ru="Избранное чтение" data-ar="قراءات مختارة" data-vi="Tuyển đọc" data-id="Pilihan Bacaan">精選閱讀</a>
           <a href="#oracle" data-en="Today's Oracle" data-ja="今日の啓示" data-ko="오늘의 계시" data-es="Oráculo" data-fr="Oracle" data-ru="Оракул дня" data-ar="عرافة اليوم" data-vi="Thần khải hôm nay" data-id="Orakel Hari Ini">今日啟示</a>
           <a href="#shelf" data-en="Media &amp; Books" data-ja="映像・書目" data-ko="영상・서목" data-es="Media y Libros" data-fr="Médias &amp; Livres" data-ru="Медиа и книги" data-ar="صوت وصورة وكتب" data-vi="Âm thanh &amp; Sách" data-id="Media &amp; Buku">影音・書目</a>
-          <a class="origin" href="https://futurebook.neocities.org/" target="_blank" rel="noopener" data-en="Original Site ↗" data-ja="原サイト ↗" data-ko="원사이트 ↗" data-es="Sitio Original ↗" data-fr="Site Original ↗" data-ru="Оригинальный сайт ↗" data-ar="الموقع الأصلي ↗" data-vi="Trang gốc ↗" data-id="Situs Asli ↗">前往原站 ↗</a>
-          <a href="https://www.geocities.ws/cowerc/" target="_blank" rel="noopener" data-en="Simplified Future ↗" data-ja="簡体未来 ↗" data-ko="간체 미래 ↗" data-es="Futuro Simplificado ↗" data-fr="Futur Simplifié ↗" data-ru="Упрощённое будущее ↗" data-ar="المستقبل المبسط ↗" data-vi="Tương Lai Giản Thể ↗" data-id="Masa Depan Sederhana ↗">簡體未來 ↗</a>
+          <a href="#community" data-en="Community" data-ja="コミュニティ" data-ko="커뮤니티" data-es="Comunidad" data-fr="Communauté" data-ru="Сообщество" data-ar="المجتمع" data-vi="Cộng đồng" data-id="Komunitas">社群</a>
           <div class="lang-switch" role="group" aria-label="語言 / Language / 言語 / 언어 / Idioma / Langue / Язык / اللغة / Ngôn ngữ / Bahasa">
             <button class="lang-btn" type="button" data-lang="zh" aria-pressed="true" title="中文">中</button>
             <button class="lang-btn" type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
@@ -663,19 +681,21 @@
                 <a class="btn btn-gold" href="https://www.youtube.com/@futurebook" target="_blank" rel="noopener" data-en="Visit the YouTube Channel ↗" data-ja="YouTube チャンネルへ ↗" data-ko="YouTube 채널 보기 ↗" data-es="Visitar el canal de YouTube ↗" data-fr="Voir la chaîne YouTube ↗" data-ru="Перейти на YouTube-канал ↗" data-ar="زيارة قناة يوتيوب ↗" data-vi="Ghé kênh YouTube ↗" data-id="Kunjungi Kanal YouTube ↗">前往 YouTube 頻道 ↗</a>
                 <a class="btn btn-ghost" href="https://futurebook.neocities.org/" target="_blank" rel="noopener" data-en="See All Media and Community on the Original Site ↗" data-ja="原サイトで映像とコミュニティのすべてを見る ↗" data-ko="원사이트에서 영상과 커뮤니티 전체 보기 ↗" data-es="Ver todo el material audiovisual y la comunidad en el sitio original ↗" data-fr="Voir tous les médias et la communauté sur le site original ↗" data-ru="Смотреть все медиа и сообщество на оригинальном сайте ↗" data-ar="شاهد كل الصوت والصورة والمجتمع على الموقع الأصلي ↗" data-vi="Xem toàn bộ nghe nhìn và cộng đồng trên trang gốc ↗" data-id="Lihat Semua Media dan Komunitas di Situs Asli ↗">到原站看完整影音與社群 ↗</a>
               </div>
-              <div class="sns-row">
-                <a href="https://www.facebook.com/futurebook/" target="_blank" rel="noopener">Facebook ↗</a>
-                <a href="https://x.com/cowperc" target="_blank" rel="noopener">X ↗</a>
-                <a href="https://www.threads.com/@cowperc" target="_blank" rel="noopener">Threads ↗</a>
-                <a href="https://www.instagram.com/cowperc/" target="_blank" rel="noopener">Instagram ↗</a>
-                <a href="https://www.tiktok.com/@cowperc" target="_blank" rel="noopener">TikTok ↗</a>
-                <a href="https://v.douyin.com/olT_ggMdBb8/" target="_blank" rel="noopener" data-en="Douyin ↗" data-ja="Douyin ↗" data-ko="Douyin ↗" data-es="Douyin ↗" data-fr="Douyin ↗" data-ru="Douyin ↗" data-ar="دوين ↗" data-vi="Douyin ↗" data-id="Douyin ↗">抖音 ↗</a>
-                <a href="https://space.bilibili.com/31199482" target="_blank" rel="noopener">Bilibili ↗</a>
-                <a href="https://www.xiaohongshu.com/user/profile/667f71ea000000000303172e" target="_blank" rel="noopener" data-en="Xiaohongshu ↗" data-ja="Xiaohongshu ↗" data-ko="Xiaohongshu ↗" data-es="Xiaohongshu ↗" data-fr="Xiaohongshu ↗" data-ru="Xiaohongshu ↗" data-ar="شياوهونغشو ↗" data-vi="Xiaohongshu ↗" data-id="Xiaohongshu ↗">小紅書 ↗</a>
-                <a href="https://cowperc.blogspot.com/" target="_blank" rel="noopener">Blog ↗</a>
-                <a href="https://ameblo.jp/cowperc/" target="_blank" rel="noopener">Ameblo ↗</a>
-                <a href="https://blog.naver.com/cowperc" target="_blank" rel="noopener">Naver Blog ↗</a>
-                <a href="mailto:cowperchao@gmail.com">Email ✉</a>
+              <div class="sns-row" id="community">
+                <a class="s-origin" href="https://futurebook.neocities.org/" target="_blank" rel="noopener" data-en="Original Site ↗" data-ja="原サイト ↗" data-ko="원사이트 ↗" data-es="Sitio Original ↗" data-fr="Site Original ↗" data-ru="Оригинальный сайт ↗" data-ar="الموقع الأصلي ↗" data-vi="Trang gốc ↗" data-id="Situs Asli ↗">前往原站 ↗</a>
+                <a class="s-simplified" href="https://www.geocities.ws/cowerc/" target="_blank" rel="noopener" data-en="Simplified Future ↗" data-ja="簡体未来 ↗" data-ko="간체 미래 ↗" data-es="Futuro Simplificado ↗" data-fr="Futur Simplifié ↗" data-ru="Упрощённое будущее ↗" data-ar="المستقبل المبسط ↗" data-vi="Tương Lai Giản Thể ↗" data-id="Masa Depan Sederhana ↗">簡體未來 ↗</a>
+                <a class="s-facebook" href="https://www.facebook.com/futurebook/" target="_blank" rel="noopener">Facebook ↗</a>
+                <a class="s-x" href="https://x.com/cowperc" target="_blank" rel="noopener">X ↗</a>
+                <a class="s-threads" href="https://www.threads.com/@cowperc" target="_blank" rel="noopener">Threads ↗</a>
+                <a class="s-instagram" href="https://www.instagram.com/cowperc/" target="_blank" rel="noopener">Instagram ↗</a>
+                <a class="s-tiktok" href="https://www.tiktok.com/@cowperc" target="_blank" rel="noopener">TikTok ↗</a>
+                <a class="s-douyin" href="https://v.douyin.com/olT_ggMdBb8/" target="_blank" rel="noopener" data-en="Douyin ↗" data-ja="Douyin ↗" data-ko="Douyin ↗" data-es="Douyin ↗" data-fr="Douyin ↗" data-ru="Douyin ↗" data-ar="دوين ↗" data-vi="Douyin ↗" data-id="Douyin ↗">抖音 ↗</a>
+                <a class="s-bilibili" href="https://space.bilibili.com/31199482" target="_blank" rel="noopener">Bilibili ↗</a>
+                <a class="s-xiaohongshu" href="https://www.xiaohongshu.com/user/profile/667f71ea000000000303172e" target="_blank" rel="noopener" data-en="Xiaohongshu ↗" data-ja="Xiaohongshu ↗" data-ko="Xiaohongshu ↗" data-es="Xiaohongshu ↗" data-fr="Xiaohongshu ↗" data-ru="Xiaohongshu ↗" data-ar="شياوهونغشو ↗" data-vi="Xiaohongshu ↗" data-id="Xiaohongshu ↗">小紅書 ↗</a>
+                <a class="s-blog" href="https://cowperc.blogspot.com/" target="_blank" rel="noopener">Blog ↗</a>
+                <a class="s-ameblo" href="https://ameblo.jp/cowperc/" target="_blank" rel="noopener">Ameblo ↗</a>
+                <a class="s-naver" href="https://blog.naver.com/cowperc" target="_blank" rel="noopener">Naver Blog ↗</a>
+                <a class="s-email" href="mailto:cowperchao@gmail.com">Email ✉</a>
               </div>
             </div>
             <div>
@@ -713,19 +733,19 @@
           <a href="#kryon">精選閱讀</a>
         </span>
         <span class="foot-social">
-          <a href="https://www.youtube.com/@futurebook" target="_blank" rel="noopener">YouTube ↗</a>
-          <a href="https://www.facebook.com/futurebook/" target="_blank" rel="noopener">Facebook ↗</a>
-          <a href="https://x.com/cowperc" target="_blank" rel="noopener">X ↗</a>
-          <a href="https://www.threads.com/@cowperc" target="_blank" rel="noopener">Threads ↗</a>
-          <a href="https://www.instagram.com/cowperc/" target="_blank" rel="noopener">Instagram ↗</a>
-          <a href="https://www.tiktok.com/@cowperc" target="_blank" rel="noopener">TikTok ↗</a>
-          <a href="https://v.douyin.com/olT_ggMdBb8/" target="_blank" rel="noopener">Douyin ↗</a>
-          <a href="https://space.bilibili.com/31199482" target="_blank" rel="noopener">Bilibili ↗</a>
-          <a href="https://www.xiaohongshu.com/user/profile/667f71ea000000000303172e" target="_blank" rel="noopener">Xiaohongshu ↗</a>
-          <a href="https://cowperc.blogspot.com/" target="_blank" rel="noopener">Blog ↗</a>
-          <a href="https://ameblo.jp/cowperc/" target="_blank" rel="noopener">Ameblo ↗</a>
-          <a href="https://blog.naver.com/cowperc" target="_blank" rel="noopener">Naver Blog ↗</a>
-          <a href="mailto:cowperchao@gmail.com">Email ✉</a>
+          <a class="s-youtube" href="https://www.youtube.com/@futurebook" target="_blank" rel="noopener">YouTube ↗</a>
+          <a class="s-facebook" href="https://www.facebook.com/futurebook/" target="_blank" rel="noopener">Facebook ↗</a>
+          <a class="s-x" href="https://x.com/cowperc" target="_blank" rel="noopener">X ↗</a>
+          <a class="s-threads" href="https://www.threads.com/@cowperc" target="_blank" rel="noopener">Threads ↗</a>
+          <a class="s-instagram" href="https://www.instagram.com/cowperc/" target="_blank" rel="noopener">Instagram ↗</a>
+          <a class="s-tiktok" href="https://www.tiktok.com/@cowperc" target="_blank" rel="noopener">TikTok ↗</a>
+          <a class="s-douyin" href="https://v.douyin.com/olT_ggMdBb8/" target="_blank" rel="noopener">Douyin ↗</a>
+          <a class="s-bilibili" href="https://space.bilibili.com/31199482" target="_blank" rel="noopener">Bilibili ↗</a>
+          <a class="s-xiaohongshu" href="https://www.xiaohongshu.com/user/profile/667f71ea000000000303172e" target="_blank" rel="noopener">Xiaohongshu ↗</a>
+          <a class="s-blog" href="https://cowperc.blogspot.com/" target="_blank" rel="noopener">Blog ↗</a>
+          <a class="s-ameblo" href="https://ameblo.jp/cowperc/" target="_blank" rel="noopener">Ameblo ↗</a>
+          <a class="s-naver" href="https://blog.naver.com/cowperc" target="_blank" rel="noopener">Naver Blog ↗</a>
+          <a class="s-email" href="mailto:cowperchao@gmail.com">Email ✉</a>
         </span>
       </div>
     </footer>
@@ -976,5 +996,6 @@
         apply(saved);
       })();
     </script>
+  
   </body>
 </html>
