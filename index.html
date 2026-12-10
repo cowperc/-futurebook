@@ -374,6 +374,49 @@
         .brand .en{display:none}
       }
     </style>
+  
+    <style>
+      /* --- 重新排版：留白、行距與層級 --- */
+      :root{ --wrap: 1080px; }
+      body{ font-size: 17px; line-height: 1.9; }
+      main .wrap, .wrap{ max-width: var(--wrap); }
+      section.block{ padding: 96px 0; }
+      section.block h2{
+        font-size: clamp(30px, 4.5vw, 44px);
+        line-height: 1.25; letter-spacing: .06em;
+        margin: 0 0 14px;
+      }
+      section.block h2 + p, .block .lede{
+        max-width: 68ch; font-size: 18px; line-height: 1.9;
+        margin: 0 0 36px; color: var(--ink-dim);
+      }
+      section.block h3{
+        font-size: 21px; line-height: 1.5;
+        margin: 0 0 10px; letter-spacing: .04em;
+      }
+      section.block p{ max-width: 68ch; line-height: 1.95; margin: 0 0 1.15em; }
+      .block .cards, .block .grid, .traditions, .books{
+        display: grid; gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+      .block article, .block .card, .feature, .book{
+        background: var(--panel); border: 1px solid var(--line-soft);
+        border-radius: 18px; padding: 26px 26px 22px;
+      }
+      .chapter-label, .kicker{
+        letter-spacing: .28em; font-size: 13px; color: var(--gold);
+        text-transform: uppercase; margin-bottom: 12px;
+      }
+      header.site nav.links{ gap: 4px; }
+      header.site nav.links a{ padding: 9px 13px; }
+      @media (max-width: 699px){
+        body{ font-size: 16.5px; line-height: 1.9; }
+        section.block{ padding: 64px 0; }
+        .wrap{ padding: 0 20px; }
+        section.block h2{ font-size: 30px; }
+        .block article, .block .card, .feature, .book{ padding: 20px; }
+      }
+    </style>
   </head>
   <body>
     <canvas id="stars" aria-hidden="true"></canvas>
@@ -392,6 +435,7 @@
           <a href="#oracle" data-en="Today's Oracle" data-ja="今日の啓示" data-ko="오늘의 계시" data-es="Oráculo" data-fr="Oracle" data-ru="Оракул дня" data-ar="عرافة اليوم" data-vi="Thần khải hôm nay" data-id="Orakel Hari Ini">今日啟示</a>
           <a href="#shelf" data-en="Media &amp; Books" data-ja="映像・書目" data-ko="영상・서목" data-es="Media y Libros" data-fr="Médias &amp; Livres" data-ru="Медиа и книги" data-ar="صوت وصورة وكتب" data-vi="Âm thanh &amp; Sách" data-id="Media &amp; Buku">影音・書目</a>
           <a class="origin" href="https://futurebook.neocities.org/" target="_blank" rel="noopener" data-en="Original Site ↗" data-ja="原サイト ↗" data-ko="원사이트 ↗" data-es="Sitio Original ↗" data-fr="Site Original ↗" data-ru="Оригинальный сайт ↗" data-ar="الموقع الأصلي ↗" data-vi="Trang gốc ↗" data-id="Situs Asli ↗">前往原站 ↗</a>
+          <a href="https://www.geocities.ws/cowerc/" target="_blank" rel="noopener" data-en="Simplified Future ↗" data-ja="簡体未来 ↗" data-ko="간체 미래 ↗" data-es="Futuro Simplificado ↗" data-fr="Futur Simplifié ↗" data-ru="Упрощённое будущее ↗" data-ar="المستقبل المبسط ↗" data-vi="Tương Lai Giản Thể ↗" data-id="Masa Depan Sederhana ↗">簡體未來 ↗</a>
           <div class="lang-switch" role="group" aria-label="語言 / Language / 言語 / 언어 / Idioma / Langue / Язык / اللغة / Ngôn ngữ / Bahasa">
             <button class="lang-btn" type="button" data-lang="zh" aria-pressed="true" title="中文">中</button>
             <button class="lang-btn" type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
