@@ -241,6 +241,22 @@
       }
       .oracle .hint{color:var(--ink-faint); font-size:14px; margin:0 0 28px}
 
+      /* ---------- fortune draw ---------- */
+      .fortune [hidden]{display:none !important}
+      .fortune .hint{margin:0}
+      .fortune-title{font-family:var(--serif); font-weight:900; font-size:clamp(26px,4vw,36px); margin:16px 0 10px; letter-spacing:.06em; line-height:1.4}
+      .fortune-result{margin:6px auto 0; max-width:62ch}
+      .fortune-level{
+        display:inline-block; font-family:var(--serif); font-weight:900; font-size:19px; letter-spacing:.16em;
+        color:#1c1305; background:linear-gradient(180deg, var(--gold-soft), var(--gold));
+        padding:8px 24px; border-radius:999px; margin:20px 0 2px; line-height:1.5;
+      }
+      .fortune-poem{font-family:var(--serif); font-size:clamp(20px,3vw,26px); line-height:2.05; margin:20px auto 4px; color:var(--ink)}
+      .fortune-reading{color:var(--ink-dim); font-size:16px; line-height:1.95; margin:14px auto 0; max-width:56ch; text-align:left}
+      .fortune-note{color:var(--gold-soft); font-size:14.5px; margin:22px auto 0; line-height:1.85}
+      .fortune-btns{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:28px}
+      :is(html[lang="en"], html[lang="es"], html[lang="fr"], html[lang="ru"], html[lang="vi"], html[lang="id"]) .fortune-poem{font-family:var(--latin); line-height:1.75}
+
       /* ---------- media & books ---------- */
       .two-col{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start}
       .watch-list{list-style:none; margin:0; padding:0}
@@ -259,6 +275,126 @@
       .shelf b{font-family:var(--serif); font-size:17px; letter-spacing:.05em; line-height:1.55; display:block}
       .shelf small{display:block; color:var(--ink-faint); font-size:13.5px; font-family:var(--sans); line-height:1.7; margin-top:2px}
       .shelf .yr{font-family:var(--latin); color:var(--ink-faint); font-size:14px; letter-spacing:.1em; white-space:nowrap}
+
+      /* ---------- vegan game (in media & books) ---------- */
+      .vegan-game{
+        margin-top:48px;
+        border:1px solid var(--line); border-radius:22px; overflow:hidden;
+        background:linear-gradient(160deg, rgba(24,20,52,.85), rgba(8,12,29,.92));
+      }
+      .vegan-game summary{
+        list-style:none; cursor:pointer; padding:28px 30px;
+        display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px;
+      }
+      .vegan-game summary::-webkit-details-marker{display:none}
+      .vegan-game summary:hover{background:rgba(232,179,75,.05)}
+      .vegan-game .vg-title{font-family:var(--serif); font-weight:900; font-size:clamp(22px,3vw,28px); letter-spacing:.04em; line-height:1.4}
+      .vegan-game .vg-desc{color:var(--ink-dim); font-size:15.5px; line-height:1.9; flex:1 1 320px}
+      .vegan-game .vg-play{
+        display:inline-flex; align-items:center; padding:11px 22px; border-radius:999px;
+        background:linear-gradient(180deg, var(--gold-soft), var(--gold)); color:#1c1305;
+        font-weight:700; font-size:15px; line-height:1.3; white-space:nowrap;
+      }
+      .vegan-game[open ] .vg-play{background:rgba(11,17,40,.5); color:var(--ink); border:1px solid var(--line)}
+      .vegan-game .vg-frame{border-top:1px solid var(--line-soft); background:#1a1a2e}
+
+      /* vegan game stage (inline, no iframe) */
+      #vgGame{
+        position:relative; width:100%; height:min(78vh,720px); min-height:560px; overflow:hidden;
+        background:linear-gradient(to bottom, #1a1a2e, #16213e);
+        font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        touch-action:pan-y; user-select:none; -webkit-user-select:none;
+      }
+      #vgGame .vg-star{position:absolute; background:#fff; border-radius:50%; animation:vgTwinkle 2s infinite}
+      @keyframes vgTwinkle{0%,100%{opacity:.3} 50%{opacity:1}}
+      #vgEarthWrap{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:1}
+      #vgEarth{
+        width:200px; height:200px; border-radius:50%; position:relative; overflow:hidden;
+        background:linear-gradient(135deg, #4a9c2d 30%, #2d6b1a 50%, #1e90ff 70%, #1565c0 100%);
+        box-shadow:inset -20px -20px 40px rgba(0,0,0,.3), 0 0 60px rgba(100,200,100,.5);
+        transition:all .5s ease;
+      }
+      #vgEarth::before{
+        content:''; position:absolute; top:10%; left:15%; width:30%; height:25%;
+        background:rgba(255,255,255,.3); border-radius:50%; filter:blur(5px);
+      }
+      #vgEarth.vg-healthy{
+        background:linear-gradient(135deg, #2ecc71 30%, #27ae60 50%, #3498db 70%, #2980b9 100%);
+        box-shadow:inset -20px -20px 40px rgba(0,0,0,.2), 0 0 80px rgba(46,204,113,.8);
+      }
+      #vgEarth.vg-dying{
+        background:linear-gradient(135deg, #95a5a6 30%, #7f8c8d 50%, #6c757d 70%, #495057 100%);
+        box-shadow:inset -20px -20px 40px rgba(0,0,0,.5), 0 0 40px rgba(231,76,60,.6);
+      }
+      #vgEarth.vg-exploding{animation:vgExplode 1s forwards}
+      @keyframes vgExplode{0%{transform:scale(1)} 50%{transform:scale(1.5); background:#e74c3c} 100%{transform:scale(3); opacity:0}}
+      #vgHealthBar{
+        position:absolute; top:20px; left:50%; transform:translateX(-50%);
+        width:300px; max-width:80%; height:30px; background:rgba(0,0,0,.5);
+        border-radius:15px; overflow:hidden; z-index:100; border:2px solid #fff;
+      }
+      #vgHealthFill{height:100%; width:50%; background:linear-gradient(90deg, #e74c3c, #f1c40f, #2ecc71); transition:width .3s ease; border-radius:15px}
+      #vgHealthText{
+        position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+        color:#fff; font-weight:bold; font-size:14px; text-shadow:1px 1px 2px #000; white-space:nowrap;
+      }
+      #vgScore{
+        position:absolute; top:60px; left:50%; transform:translateX(-50%);
+        color:#fff; font-size:24px; z-index:100; text-shadow:2px 2px 4px #000; white-space:nowrap;
+      }
+      #vgTimer{
+        position:absolute; top:20px; right:20px; color:#fff; font-size:28px; z-index:100; text-shadow:2px 2px 4px #000;
+      }
+      #vgCombo{
+        position:absolute; top:100px; left:50%; transform:translateX(-50%);
+        color:#f1c40f; font-size:28px; z-index:100; text-shadow:2px 2px 4px #000;
+        opacity:0; transition:opacity .3s; white-space:nowrap;
+      }
+      #vgCombo.vg-show{opacity:1; animation:vgPulse .5s infinite}
+      @keyframes vgPulse{0%,100%{transform:translateX(-50%) scale(1)} 50%{transform:translateX(-50%) scale(1.1)}}
+      #vgPlayer{position:absolute; bottom:50px; left:50%; transform:translateX(-50%); width:80px; height:50px; z-index:50; cursor:pointer}
+      .vg-mouth{width:80px; height:50px; position:relative}
+      .vg-mouth-top, .vg-mouth-bottom{position:absolute; width:80px; height:25px; background:#ff6b6b; border:3px solid #c0392b}
+      .vg-mouth-top{top:0; border-radius:40px 40px 0 0; animation:vgChewTop .3s infinite}
+      .vg-mouth-bottom{bottom:0; border-radius:0 0 40px 40px; animation:vgChewBottom .3s infinite}
+      @keyframes vgChewTop{0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)}}
+      @keyframes vgChewBottom{0%,100%{transform:translateY(0)} 50%{transform:translateY(5px)}}
+      #vgGame .vg-food{position:absolute; font-size:40px; z-index:30; cursor:pointer; filter:drop-shadow(2px 2px 3px rgba(0,0,0,.3)); line-height:1.2}
+      #vgGame .vg-effect{position:absolute; font-size:24px; font-weight:bold; z-index:200; pointer-events:none; animation:vgFloatUp 1s forwards}
+      #vgGame .vg-effect.vg-good{color:#2ecc71}
+      #vgGame .vg-effect.vg-bad{color:#e74c3c}
+      @keyframes vgFloatUp{0%{opacity:1; transform:translateY(0) scale(1)} 100%{opacity:0; transform:translateY(-50px) scale(1.5)}}
+      #vgStartScreen, #vgOverScreen{
+        position:absolute; top:0; left:0; width:100%; height:100%;
+        background:rgba(0,0,0,.8); display:flex; flex-direction:column;
+        justify-content:center; align-items:center; z-index:500; color:#fff;
+        padding:20px; text-align:center; overflow-y:auto;
+      }
+      #vgStartScreen h1, #vgOverScreen h1{font-size:48px; margin:0 0 20px; text-shadow:3px 3px 6px #000; line-height:1.3}
+      #vgStartScreen p, #vgOverScreen p{font-size:20px; margin:0 0 10px; max-width:500px; line-height:1.6}
+      #vgGame .vg-btn{
+        margin-top:30px; padding:15px 40px; font-size:24px; font-family:inherit;
+        background:linear-gradient(135deg, #2ecc71, #27ae60); color:#fff; border:none;
+        border-radius:30px; cursor:pointer; transition:transform .2s, box-shadow .2s;
+        box-shadow:0 5px 15px rgba(46,204,113,.4); line-height:1.3;
+      }
+      #vgGame .vg-btn:hover{transform:scale(1.1); box-shadow:0 8px 25px rgba(46,204,113,.6)}
+      .vg-instructions{background:rgba(255,255,255,.1); padding:20px; border-radius:15px; margin:20px 0}
+      .vg-legend{display:flex; flex-wrap:wrap; justify-content:center; gap:16px 30px; margin-top:15px}
+      .vg-legend-item{display:flex; align-items:center; gap:10px}
+      #vgFinalScore{font-size:36px; color:#f1c40f; margin:20px 0}
+      #vgGame .vg-flower{position:absolute; font-size:30px; animation:vgBloom 2s infinite; pointer-events:none}
+      @keyframes vgBloom{0%,100%{transform:scale(1) rotate(0deg)} 50%{transform:scale(1.2) rotate(10deg)}}
+      @keyframes vgShake{0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)} 75%{transform:translateX(10px)}}
+      @media (max-width:600px){
+        .vegan-game summary{padding:22px 20px}
+        #vgGame{height:78vh; min-height:540px}
+        #vgStartScreen h1, #vgOverScreen h1{font-size:34px}
+        #vgStartScreen p, #vgOverScreen p{font-size:17px}
+        #vgEarth{width:150px; height:150px}
+        #vgTimer{font-size:22px}
+        #vgScore{font-size:20px}
+      }
 
       /* ---------- outro / footer ---------- */
       .outro{text-align:center; padding:110px 0 30px}
@@ -660,6 +796,27 @@
         </div>
       </section>
 
+      <!-- FORTUNE DRAW -->
+      <section class="block" id="fortune">
+        <div class="wrap">
+          <div class="oracle fortune">
+            <p class="mark" data-en="FORTUNE" data-ja="おみくじ" data-ko="운세 뽑기" data-es="SUERTE" data-fr="TIRAGE" data-ru="ЖРЕБИЙ" data-ar="قرعة الحظ" data-vi="RÚT QUẺ" data-id="UNDIAN">抽 籤</p>
+            <h2 class="fortune-title" data-en="Ask the Lots" data-ja="籤に問う" data-ko="괘에게 묻기" data-es="Consulta tu suerte" data-fr="Consultez les sorts" data-ru="Спросите жребий" data-ar="اسأل القرعة" data-vi="Rút quẻ hỏi việc" data-id="Tanya Undian">抽籤問事</h2>
+            <p class="hint" data-en="First hold your question in your heart, quiet your mind, then draw a lot with sincerity" data-ja="まず心の中で聞きたいことを思い、心を静めてから、誠を込めて一本引いてください" data-ko="먼저 마음속으로 묻고 싶은 일을 떠올리고, 마음을 가라앉힌 뒤 정성껏 한 개를 뽑아 보세요" data-es="Primero piensa en tu pregunta, aquieta tu mente y saca una suerte con sinceridad" data-fr="Pensez d'abord à votre question, apaisez votre esprit, puis tirez un sort avec sincérité" data-ru="Сначала мысленно задайте свой вопрос, успокойте ум и с искренностью вытяните жребий" data-ar="فكّر أولًا في سؤالك في قلبك، وهدّئ ذهنك، ثم اسحب قرعة بإخلاص" data-vi="Trước tiên hãy nghĩ về điều bạn muốn hỏi, lắng lòng lại, rồi thành tâm rút một quẻ" data-id="Pikirkan dulu pertanyaanmu di hati, tenangkan pikiran, lalu ambil satu undian dengan tulus">先在心裡想好要問的事，靜下心，再誠心抽一支籤</p>
+            <div class="fortune-result" id="fortuneResult" hidden>
+              <p class="fortune-level" id="fortuneLevel"></p>
+              <p class="fortune-poem" id="fortunePoem"></p>
+              <p class="fortune-reading" id="fortuneReading"></p>
+              <p class="fortune-note" data-en="A lot is only a guide, not a command — how you walk the road is always your own choice." data-ja="籤は道しるべであって命令ではありません——どう歩くかは、いつもあなた自身の選択です。" data-ko="괘는 길잡이일 뿐 명령이 아닙니다 — 길을 어떻게 걸을지는 언제나 당신의 선택입니다." data-es="La suerte es solo una guía, no una orden: cómo caminar el camino siempre es tu elección." data-fr="Le sort n'est qu'un guide, pas un ordre — la façon de marcher sur la route reste toujours votre choix." data-ru="Жребий — лишь указатель, а не приказ: как идти по дороге — всегда ваш собственный выбор." data-ar="القرعة مجرد دليل لا أمر — وكيف تسير في الطريق يبقى دائمًا اختيارك." data-vi="Quẻ chỉ là lời chỉ dẫn, không phải mệnh lệnh — đi con đường thế nào luôn là lựa chọn của bạn." data-id="Undian hanyalah penunjuk jalan, bukan perintah — bagaimana menempuh jalan itu selalu pilihanmu sendiri.">籤只是指引，不是命令——路怎麼走，選擇永遠在自己手裡。</p>
+            </div>
+            <div class="fortune-btns">
+              <button class="btn btn-gold" id="fortuneBtn" type="button" data-en="Draw a Lot" data-ja="一本引く" data-ko="하나 뽑기" data-es="Sacar una suerte" data-fr="Tirer un sort" data-ru="Вытянуть жребий" data-ar="اسحب قرعة" data-vi="Rút một quẻ" data-id="Ambil Satu Undian">抽一支籤</button>
+              <button class="btn btn-ghost" id="fortuneAgainBtn" type="button" hidden data-en="Draw Again" data-ja="もう一本引く" data-ko="다시 뽑기" data-es="Sacar otra" data-fr="Tirer encore" data-ru="Вытянуть ещё" data-ar="اسحب مرة أخرى" data-vi="Rút quẻ khác" data-id="Ambil Lagi">再抽一支</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- MEDIA & BOOKS -->
       <section class="block" id="shelf">
         <div class="wrap">
@@ -707,6 +864,58 @@
               </ul>
             </div>
           </div>
+          <details class="vegan-game" id="vegan-game">
+            <summary>
+              <span class="vg-title" data-en="🌍 Go Vegan, Save Earth 🥬" data-ja="🌍 ヴィーガンで地球を救おう 🥬" data-ko="🌍 비건으로 지구를 구하라 🥬" data-es="🌍 Veganismo para salvar la Tierra 🥬" data-fr="🌍 Vegan pour sauver la Terre 🥬" data-ru="🌍 Веганство спасёт Землю 🥬" data-ar="🌍 النباتية تنقذ الأرض 🥬" data-vi="🌍 Ăn thuần chay cứu Trái Đất 🥬" data-id="🌍 Vegan Selamatkan Bumi 🥬">🌍 純素救地球 🥬</span>
+              <span class="vg-desc" data-en="A mini game: move the mouse to guide the mouth and eat the falling food. Vegan food scores points; meat costs health — keep Earth's health up for 60 seconds!" data-ja="ミニゲーム：マウスを動かして口を操作し、落ちてくる食べ物を食べよう。ヴィーガン食材は加点、肉は健康度がダウン——60秒間、地球の健康度を守り抜こう！" data-ko="미니 게임: 마우스를 움직여 입을 조종해 떨어지는 음식을 먹으세요. 비건 음식은 점수, 고기는 건강도 감소——60초 동안 지구 건강도를 지켜내세요!" data-es="Un minijuego: mueve el ratón para guiar la boca y comer la comida que cae. La comida vegana suma puntos; la carne resta salud: ¡mantén la salud de la Tierra durante 60 segundos!" data-fr="Un mini-jeu : déplacez la souris pour guider la bouche et manger la nourriture qui tombe. La nourriture végane donne des points ; la viande coûte de la santé — gardez la santé de la Terre pendant 60 secondes !" data-ru="Мини-игра: двигайте мышь, чтобы вести рот и есть падающую еду. Веганская еда даёт очки, мясо отнимает здоровье — удержите здоровье Земли 60 секунд!" data-ar="لعبة مصغرة: حرّك الفأرة لتوجيه الفم وأكل الطعام المتساقط. الطعام النباتي يمنح نقاطًا، واللحم يخصم من الصحة — حافظ على صحة الأرض لمدة 60 ثانية!" data-vi="Một trò chơi nhỏ: di chuyển chuột để điều khiển cái miệng và ăn thức ăn rơi xuống. Đồ thuần chay cộng điểm, thịt trừ sức khỏe — hãy giữ sức khỏe Trái Đất trong 60 giây!" data-id="Game mini: gerakkan mouse untuk mengendalikan mulut dan memakan makanan yang jatuh. Makanan vegan menambah skor; daging mengurangi kesehatan — jaga kesehatan Bumi selama 60 detik!">小遊戲：移動滑鼠控制嘴巴吃掉落的食物，吃純素食物加分，吃到肉扣健康度——在 60 秒內守住地球健康度！</span>
+              <span class="vg-play" data-en="Tap to Play ▸" data-ja="クリックして遊ぶ ▸" data-ko="눌러서 시작하기 ▸" data-es="Toca para jugar ▸" data-fr="Toucher pour jouer ▸" data-ru="Нажмите, чтобы играть ▸" data-ar="انقر للعب ▸" data-vi="Chạm để chơi ▸" data-id="Ketuk untuk Bermain ▸">點此開始玩 ▸</span>
+            </summary>
+            <div class="vg-frame">
+              <div id="vgGame">
+                <div id="vgHealthBar">
+                  <div id="vgHealthFill"></div>
+                  <span id="vgHealthText">地球健康度: 50%</span>
+                </div>
+                <div id="vgScore">🌱 分數: 0</div>
+                <div id="vgTimer">⏱️ 60</div>
+                <div id="vgCombo"></div>
+                <div id="vgEarthWrap">
+                  <div id="vgEarth"></div>
+                </div>
+                <div id="vgPlayer">
+                  <div class="vg-mouth">
+                    <div class="vg-mouth-top"></div>
+                    <div class="vg-mouth-bottom"></div>
+                  </div>
+                </div>
+                <div id="vgStartScreen">
+                  <h1 data-en="🌍 Go Vegan, Save Earth 🥬" data-ja="🌍 ヴィーガンで地球を救おう 🥬" data-ko="🌍 비건으로 지구를 구하라 🥬" data-es="🌍 Veganismo para salvar la Tierra 🥬" data-fr="🌍 Vegan pour sauver la Terre 🥬" data-ru="🌍 Веганство спасёт Землю 🥬" data-ar="🌍 النباتية تنقذ الأرض 🥬" data-vi="🌍 Ăn thuần chay cứu Trái Đất 🥬" data-id="🌍 Vegan Selamatkan Bumi 🥬">🌍 純素救地球 🥬</h1>
+                  <div class="vg-instructions">
+                    <p data-en="🎯 Goal: eat vegan food to save the Earth!" data-ja="🎯 目標：ヴィーガン食材を食べて地球を救おう！" data-ko="🎯 목표: 비건 음식을 먹고 지구를 구하세요!" data-es="🎯 Objetivo: ¡come comida vegana para salvar la Tierra!" data-fr="🎯 Objectif : mangez de la nourriture végane pour sauver la Terre !" data-ru="🎯 Цель: ешьте веганскую еду, чтобы спасти Землю!" data-ar="🎯 الهدف: كل الطعام النباتي لإنقاذ الأرض!" data-vi="🎯 Mục tiêu: ăn đồ thuần chay để cứu Trái Đất!" data-id="🎯 Tujuan: makan makanan vegan untuk menyelamatkan Bumi!">🎯 遊戲目標：吃純素食物拯救地球！</p>
+                    <p data-en="⚠️ Eat the wrong food or eat too slowly, and the Earth will explode!" data-ja="⚠️ 間違った食べ物を食べたり、食べるのが遅すぎると、地球が爆発します！" data-ko="⚠️ 잘못 먹거나 너무 느리게 먹으면 지구가 폭발해요!" data-es="⚠️ ¡Si comes lo incorrecto o comes demasiado lento, la Tierra explotará!" data-fr="⚠️ Si vous mangez la mauvaise nourriture ou trop lentement, la Terre explosera !" data-ru="⚠️ Съедите не то или будете есть слишком медленно — Земля взорвётся!" data-ar="⚠️ إذا أكلت الطعام الخاطئ أو أكلت ببطء شديد، ستنفجر الأرض!" data-vi="⚠️ Ăn nhầm thức ăn hoặc ăn quá chậm, Trái Đất sẽ nổ tung!" data-id="⚠️ Salah makan atau makan terlalu lambat, Bumi akan meledak!">⚠️ 吃錯食物或吃太慢，地球就會爆炸！</p>
+                    <div class="vg-legend">
+                      <div class="vg-legend-item">
+                        <span style="font-size: 30px;">🥬🥕🍎</span>
+                        <span style="color: #2ecc71;" data-en="= Vegan ✓" data-ja="= ヴィーガン ✓" data-ko="= 비건 ✓" data-es="= Vegano ✓" data-fr="= Végan ✓" data-ru="= Веганское ✓" data-ar="= نباتي ✓" data-vi="= Thuần chay ✓" data-id="= Vegan ✓">= 純素 ✓</span>
+                      </div>
+                      <div class="vg-legend-item">
+                        <span style="font-size: 30px;">🍖🍗🥩</span>
+                        <span style="color: #e74c3c;" data-en="= Avoid ✗" data-ja="= 避けて ✗" data-ko="= 피하세요 ✗" data-es="= Evitar ✗" data-fr="= À éviter ✗" data-ru="= Избегать ✗" data-ar="= تجنّب ✗" data-vi="= Tránh ✗" data-id="= Hindari ✗">= 避開 ✗</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p data-en="🖱️ Move the mouse or drag your finger to control the mouth; click or touch food to eat it" data-ja="🖱️ マウスを動かすか指でドラッグして口を操作し、食べ物をクリック／タッチして食べよう" data-ko="🖱️ 마우스를 움직이거나 손가락을 드래그해 입을 조종하고, 음식을 클릭하거나 터치해 먹으세요" data-es="🖱️ Mueve el ratón o arrastra el dedo para controlar la boca; haz clic o toca la comida para comerla" data-fr="🖱️ Déplacez la souris ou faites glisser votre doigt pour contrôler la bouche ; cliquez ou touchez la nourriture pour la manger" data-ru="🖱️ Двигайте мышь или ведите палец, чтобы управлять ртом; нажимайте или касайтесь еды, чтобы съесть её" data-ar="🖱️ حرّك الفأرة أو اسحب إصبعك للتحكم في الفم؛ انقر الطعام أو المسه لتأكله" data-vi="🖱️ Di chuyển chuột hoặc kéo ngón tay để điều khiển cái miệng; nhấp hoặc chạm vào thức ăn để ăn" data-id="🖱️ Gerakkan mouse atau seret jari untuk mengendalikan mulut; klik atau sentuh makanan untuk memakannya">🖱️ 移動滑鼠或拖動手指控制嘴巴，點擊或碰觸食物來吃</p>
+                  <button class="vg-btn" id="vgStartBtn" type="button" data-en="Start Game 🎮" data-ja="ゲーム開始 🎮" data-ko="게임 시작 🎮" data-es="Empezar 🎮" data-fr="Commencer 🎮" data-ru="Начать игру 🎮" data-ar="ابدأ اللعبة 🎮" data-vi="Bắt đầu chơi 🎮" data-id="Mulai Game 🎮">開始遊戲 🎮</button>
+                </div>
+                <div id="vgOverScreen" style="display: none;">
+                  <h1 id="vgOverTitle">💥 地球爆炸了！</h1>
+                  <p id="vgOverMsg">要更努力吃純素才能拯救地球喔！</p>
+                  <div id="vgFinalScore">最終分數: 0</div>
+                  <button class="vg-btn" id="vgRetryBtn" type="button" data-en="Try Again 🔄" data-ja="もう一度 🔄" data-ko="다시 시도 🔄" data-es="Intentar de nuevo 🔄" data-fr="Réessayer 🔄" data-ru="Ещё раз 🔄" data-ar="حاول مرة أخرى 🔄" data-vi="Thử lại 🔄" data-id="Coba Lagi 🔄">再試一次 🔄</button>
+                </div>
+              </div>
+            </div>
+          </details>
         </div>
       </section>
 
@@ -994,6 +1203,460 @@
         apply(saved);
       })();
     </script>
-  
+
+    <script>
+      // ---- vegan game: 純素救地球 (inline; pointer controls work for mouse + touch) ----
+      (function () {
+        var container = document.getElementById('vgGame');
+        if (!container) return;
+        var details = document.getElementById('vegan-game');
+        var healthFill = document.getElementById('vgHealthFill');
+        var healthText = document.getElementById('vgHealthText');
+        var scoreEl = document.getElementById('vgScore');
+        var timerEl = document.getElementById('vgTimer');
+        var comboEl = document.getElementById('vgCombo');
+        var earth = document.getElementById('vgEarth');
+        var player = document.getElementById('vgPlayer');
+        var startScreen = document.getElementById('vgStartScreen');
+        var overScreen = document.getElementById('vgOverScreen');
+        var overTitle = document.getElementById('vgOverTitle');
+        var overMsg = document.getElementById('vgOverMsg');
+        var finalScoreEl = document.getElementById('vgFinalScore');
+
+        var health = 50, score = 0, timeLeft = 60, combo = 0;
+        var gameRunning = false, gameTimer = null, spawnTimer = null, foods = [];
+
+        var veganFoods = ['🥬', '🥕', '🍎', '🥦', '🍇', '🍊', '🥒', '🍋', '🌽', '🍆', '🥑', '🍌', '🍓', '🥝', '🍑', '🥭', '🍍', '🥜', '🌰', '🥔'];
+        var badFoods = ['🍖', '🍗', '🥩', '🍔', '🌭', '🥓', '🍳', '🧀', '🍤', '🦐'];
+
+        // ---- game texts in the page's ten languages ----
+        var STRINGS = {
+          zh: { health: '地球健康度: ', score: '🌱 分數: ', final: '最終分數: ', combo: function (n) { return '🔥 連續 ' + n + 'x！'; }, winTitle: '🎉 地球得救了！', winMsg: '太棒了！你的純素飲食讓地球變得更美好！', loseTitle: '💥 地球爆炸了！', loseMsg: '要更努力吃純素才能拯救地球喔！' },
+          en: { health: 'Earth Health: ', score: '🌱 Score: ', final: 'Final Score: ', combo: function (n) { return '🔥 ' + n + 'x Combo!'; }, winTitle: '🎉 The Earth Is Saved!', winMsg: 'Wonderful! Your vegan eating made the Earth a better place!', loseTitle: '💥 The Earth Exploded!', loseMsg: 'Eat more vegan food, harder, to save the Earth!' },
+          ja: { health: '地球の健康度: ', score: '🌱 スコア: ', final: '最終スコア: ', combo: function (n) { return '🔥 ' + n + 'コンボ！'; }, winTitle: '🎉 地球は救われた！', winMsg: '素晴らしい！あなたのヴィーガンな食事が地球をもっと素敵にしました！', loseTitle: '💥 地球が爆発した！', loseMsg: 'もっと頑張ってヴィーガン食材を食べないと地球は救えません！' },
+          ko: { health: '지구 건강도: ', score: '🌱 점수: ', final: '최종 점수: ', combo: function (n) { return '🔥 연속 ' + n + 'x!'; }, winTitle: '🎉 지구가 구해졌어요!', winMsg: '멋져요! 당신의 비건 식사가 지구를 더 아름답게 만들었어요!', loseTitle: '💥 지구가 폭발했어요!', loseMsg: '지구를 구하려면 비건 음식을 더 열심히 먹어야 해요!' },
+          es: { health: 'Salud de la Tierra: ', score: '🌱 Puntos: ', final: 'Puntuación final: ', combo: function (n) { return '🔥 ¡Combo de ' + n + 'x!'; }, winTitle: '🎉 ¡La Tierra se ha salvado!', winMsg: '¡Maravilloso! Tu alimentación vegana hizo la Tierra un lugar mejor.', loseTitle: '💥 ¡La Tierra explotó!', loseMsg: '¡Hay que esforzarse más comiendo vegano para salvar la Tierra!' },
+          fr: { health: 'Santé de la Terre : ', score: '🌱 Score : ', final: 'Score final : ', combo: function (n) { return '🔥 Combo ' + n + 'x !'; }, winTitle: '🎉 La Terre est sauvée !', winMsg: 'Merveilleux ! Votre alimentation végane a rendu la Terre plus belle !', loseTitle: '💥 La Terre a explosé !', loseMsg: 'Il faut manger encore plus végan pour sauver la Terre !' },
+          ru: { health: 'Здоровье Земли: ', score: '🌱 Очки: ', final: 'Итоговые очки: ', combo: function (n) { return '🔥 Комбо ' + n + 'x!'; }, winTitle: '🎉 Земля спасена!', winMsg: 'Замечательно! Ваше веганское питание сделало Землю лучше!', loseTitle: '💥 Земля взорвалась!', loseMsg: 'Нужно усерднее есть веганскую еду, чтобы спасти Землю!' },
+          ar: { health: 'صحة الأرض: ', score: '🌱 النقاط: ', final: 'النقاط النهائية: ', combo: function (n) { return '🔥 سلسلة ' + n + 'x!'; }, winTitle: '🎉 لقد نُقذت الأرض!', winMsg: 'رائع! أكلك النباتي جعل الأرض مكانًا أفضل!', loseTitle: '💥 انفجرت الأرض!', loseMsg: 'عليك أن تجتهد أكثر في أكل الطعام النباتي لإنقاذ الأرض!' },
+          vi: { health: 'Sức khỏe Trái Đất: ', score: '🌱 Điểm: ', final: 'Điểm cuối cùng: ', combo: function (n) { return '🔥 Liên tiếp ' + n + 'x!'; }, winTitle: '🎉 Trái Đất đã được cứu!', winMsg: 'Tuyệt vời! Cách ăn thuần chay của bạn đã làm Trái Đất tốt đẹp hơn!', loseTitle: '💥 Trái Đất đã nổ tung!', loseMsg: 'Phải cố gắng ăn thuần chay nhiều hơn mới cứu được Trái Đất!' },
+          id: { health: 'Kesehatan Bumi: ', score: '🌱 Skor: ', final: 'Skor Akhir: ', combo: function (n) { return '🔥 Kombo ' + n + 'x!'; }, winTitle: '🎉 Bumi Selamat!', winMsg: 'Luar biasa! Pola makan veganmu membuat Bumi menjadi lebih baik!', loseTitle: '💥 Bumi Meledak!', loseMsg: 'Harus lebih giat makan makanan vegan untuk menyelamatkan Bumi!' }
+        };
+        function S() { return STRINGS[window.__fbLang] || STRINGS.zh; }
+        var lastResult = null;
+        function refreshTexts() {
+          healthText.textContent = S().health + Math.round(health) + '%';
+          scoreEl.textContent = S().score + score;
+          if (combo >= 3 && comboEl.classList.contains('vg-show')) comboEl.textContent = S().combo(combo);
+          if (lastResult && overScreen.style.display !== 'none') {
+            overTitle.textContent = lastResult === 'win' ? S().winTitle : S().loseTitle;
+            overMsg.textContent = lastResult === 'win' ? S().winMsg : S().loseMsg;
+            finalScoreEl.textContent = S().final + score;
+          }
+        }
+        new MutationObserver(function () { refreshTexts(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+        refreshTexts();
+
+        // starfield inside the stage
+        for (var i = 0; i < 100; i++) {
+          var star = document.createElement('div');
+          star.className = 'vg-star';
+          star.style.left = Math.random() * 100 + '%';
+          star.style.top = Math.random() * 100 + '%';
+          var sz = Math.random() * 3 + 1;
+          star.style.width = sz + 'px';
+          star.style.height = sz + 'px';
+          star.style.animationDelay = Math.random() * 2 + 's';
+          container.appendChild(star);
+        }
+
+        // Move the mouth to a pointer x, measured against the stage itself,
+        // so it stays correct wherever the stage sits on the page.
+        function movePlayer(clientX) {
+          if (!gameRunning) return;
+          var rect = container.getBoundingClientRect();
+          var pw = player.offsetWidth;
+          var x = clientX - rect.left - pw / 2;
+          x = Math.max(0, Math.min(x, rect.width - pw));
+          player.style.left = x + 'px';
+          player.style.transform = 'none';
+        }
+        container.addEventListener('pointermove', function (e) { movePlayer(e.clientX); });
+        container.addEventListener('pointerdown', function (e) { movePlayer(e.clientX); });
+
+        function spawnFood() {
+          if (!gameRunning) return;
+          var food = document.createElement('div');
+          food.className = 'vg-food';
+          var isVegan = Math.random() < 0.7;
+          var arr = isVegan ? veganFoods : badFoods;
+          food.textContent = arr[Math.floor(Math.random() * arr.length)];
+          food.dataset.vegan = isVegan;
+          food.style.left = Math.random() * Math.max(10, container.clientWidth - 50) + 'px';
+          food.style.top = '-50px';
+          food.addEventListener('pointerdown', function () { eatFood(food); });
+          container.appendChild(food);
+          foods.push(food);
+          var elapsed = 60 - timeLeft;
+          var speed = 0.8 + Math.random() * 1.2 + elapsed * 0.06;
+          animateFood(food, speed);
+        }
+
+        function animateFood(food, speed) {
+          var pos = -50;
+          function fall() {
+            if (!gameRunning || !food.parentElement) return;
+            pos += speed;
+            food.style.top = pos + 'px';
+            var foodRect = food.getBoundingClientRect();
+            var playerRect = player.getBoundingClientRect();
+            if (foodRect.bottom >= playerRect.top &&
+                foodRect.top <= playerRect.bottom &&
+                foodRect.right >= playerRect.left &&
+                foodRect.left <= playerRect.right) {
+              eatFood(food);
+              return;
+            }
+            if (pos > container.clientHeight) {
+              if (food.dataset.vegan === 'true') {
+                health -= 3;
+                combo = 0;
+                showEffect(food, '-3 💔', false);
+              }
+              removeFood(food);
+              updateHealth();
+              return;
+            }
+            requestAnimationFrame(fall);
+          }
+          requestAnimationFrame(fall);
+        }
+
+        function eatFood(food) {
+          if (!food.parentElement) return;
+          var isVegan = food.dataset.vegan === 'true';
+          if (isVegan) {
+            combo++;
+            var points = 10 + combo * 2;
+            score += points;
+            health = Math.min(100, health + 5);
+            showEffect(food, '+' + points + ' 🌱', true);
+            if (combo >= 3) {
+              comboEl.textContent = S().combo(combo);
+              comboEl.classList.add('vg-show');
+            }
+          } else {
+            combo = 0;
+            health -= 15;
+            score = Math.max(0, score - 5);
+            showEffect(food, '-15 💀', false);
+            comboEl.classList.remove('vg-show');
+            container.style.animation = 'none';
+            setTimeout(function () { container.style.animation = 'vgShake 0.3s'; }, 10);
+          }
+          removeFood(food);
+          updateHealth();
+          updateScore();
+        }
+
+        function showEffect(food, text, isGood) {
+          var effect = document.createElement('div');
+          effect.className = 'vg-effect ' + (isGood ? 'vg-good' : 'vg-bad');
+          effect.textContent = text;
+          effect.style.left = food.style.left;
+          effect.style.top = food.style.top;
+          container.appendChild(effect);
+          setTimeout(function () { effect.remove(); }, 1000);
+        }
+
+        function removeFood(food) {
+          var idx = foods.indexOf(food);
+          if (idx > -1) foods.splice(idx, 1);
+          food.remove();
+        }
+
+        function updateHealth() {
+          health = Math.max(0, Math.min(100, health));
+          healthFill.style.width = health + '%';
+          healthText.textContent = S().health + Math.round(health) + '%';
+          earth.className = '';
+          if (health >= 70) earth.classList.add('vg-healthy');
+          else if (health <= 30) earth.classList.add('vg-dying');
+          if (health <= 0 && gameRunning) endGame(false);
+        }
+
+        function updateScore() {
+          scoreEl.textContent = S().score + score;
+        }
+
+        function clearTimers() {
+          if (gameTimer) { clearInterval(gameTimer); gameTimer = null; }
+          if (spawnTimer) { clearInterval(spawnTimer); spawnTimer = null; }
+        }
+
+        function clearFoods() {
+          foods.forEach(function (f) { f.remove(); });
+          foods = [];
+        }
+
+        function startGame() {
+          clearTimers();
+          clearFoods();
+          health = 50; score = 0; timeLeft = 60; combo = 0;
+          gameRunning = true;
+          startScreen.style.display = 'none';
+          overScreen.style.display = 'none';
+          var oldFlowers = overScreen.querySelectorAll('.vg-flower');
+          Array.prototype.forEach.call(oldFlowers, function (f) { f.remove(); });
+          earth.className = '';
+          updateHealth();
+          updateScore();
+          timerEl.textContent = '⏱️ 60';
+          comboEl.classList.remove('vg-show');
+
+          gameTimer = setInterval(function () {
+            timeLeft--;
+            timerEl.textContent = '⏱️ ' + timeLeft;
+            health -= 0.5;
+            updateHealth();
+            if (timeLeft <= 0 && gameRunning) endGame(health > 50);
+          }, 1000);
+
+          spawnTimer = setInterval(function () {
+            spawnFood();
+            if (timeLeft < 40 && Math.random() < 0.3) spawnFood();
+            if (timeLeft < 20 && Math.random() < 0.3) spawnFood();
+          }, 800);
+        }
+
+        function endGame(won) {
+          gameRunning = false;
+          clearTimers();
+          clearFoods();
+          lastResult = won ? 'win' : 'lose';
+          if (won) {
+            overTitle.textContent = S().winTitle;
+            overMsg.textContent = S().winMsg;
+            earth.classList.add('vg-healthy');
+            for (var i = 0; i < 20; i++) {
+              var flower = document.createElement('div');
+              flower.className = 'vg-flower';
+              flower.textContent = ['🌸', '🌺', '🌻', '🌷', '💐'][Math.floor(Math.random() * 5)];
+              flower.style.left = Math.random() * 100 + '%';
+              flower.style.top = Math.random() * 100 + '%';
+              flower.style.animationDelay = Math.random() * 2 + 's';
+              overScreen.appendChild(flower);
+            }
+          } else {
+            overTitle.textContent = S().loseTitle;
+            overMsg.textContent = S().loseMsg;
+            earth.classList.add('vg-exploding');
+          }
+          finalScoreEl.textContent = S().final + score;
+          setTimeout(function () { overScreen.style.display = 'flex'; }, won ? 500 : 1000);
+        }
+
+        function resetGame() {
+          gameRunning = false;
+          clearTimers();
+          clearFoods();
+          health = 50; score = 0; timeLeft = 60; combo = 0;
+          earth.className = '';
+          overScreen.style.display = 'none';
+          startScreen.style.display = 'flex';
+          updateHealth();
+          updateScore();
+          timerEl.textContent = '⏱️ 60';
+          comboEl.classList.remove('vg-show');
+        }
+
+        document.getElementById('vgStartBtn').addEventListener('click', startGame);
+        document.getElementById('vgRetryBtn').addEventListener('click', startGame);
+
+        // Closing the card mid-game resets it, so it never keeps ticking unseen.
+        if (details) {
+          details.addEventListener('toggle', function () {
+            if (!details.open && (gameRunning || overScreen.style.display !== 'none')) resetGame();
+          });
+        }
+      })();
+    </script>
+
+    <script>
+      // ---- fortune draw: 抽籤問事 (12 lots × 10 languages) ----
+      (function () {
+        var FORTUNES = {
+          zh: [
+            ['上上籤', '星光垂照問心人，<br />萬里雲開見月輪；<br />莫道前程無定向，<br />心安之處是星辰。', '你心裡想的事，正走在順勢而為的路上。像夜空雲開見月，不必急著追趕，穩穩地走，機會會自己靠近。保持心安，答案會比預期更早出現。'],
+            ['上上籤', '天外有光傳訊來，<br />靈犀一點透心開；<br />和平種子今萌芽，<br />所求之事順緣來。', '這是很有靈感的一支籤。最近留意那些「剛好出現」的訊息與巧合，它們可能正是你要的線索。心裡的事，可以放膽往前推一步。'],
+            ['上籤', '預言千卷不如行，<br />腳下青山步步清；<br />慢火能成真滋味，<br />靜待花開自有聲。', '想得再多，不如先做一小步。這支籤鼓勵你把計畫拆小、慢慢來，節奏對了，事情自然水到渠成。'],
+            ['上籤', '飛碟無聲過夜空，<br />緣分來時莫匆匆；<br />心懷善意迎新局，<br />舊結冰消見彩虹。', '有新的緣分或轉機正在靠近，不用急著抓住，先以開放和善意迎接它。過去卡住的事，有機會慢慢鬆開。'],
+            ['上籤', '書中自有星圖在，<br />展卷心開眼界寬；<br />所問之事多請益，<br />貴人在旁莫自專。', '答案可能藏在書裡、資料裡，或某位前輩的一句話中。多查、多問、多聽，你會找到關鍵的那一塊拼圖。'],
+            ['中平籤', '雲遮望眼莫心焦，<br />月在雲中未曾消；<br />守得一時風浪靜，<br />撥雲之後路更昭。', '現在看不清方向，不代表沒有方向。這段時間適合沉澱、整理，而不是硬做決定。等雲散了，路會比現在清楚得多。'],
+            ['中平籤', '潮起潮落皆天意，<br />得失之間學放寬；<br />一半努力一半等，<br />平安即是好答案。', '這支籤提醒你：有些事努力之外，也需要一點等待。把能做的做好，其餘的交給時間，心放寬，結果不會太差。'],
+            ['中平籤', '眾星各有運行時，<br />不必相爭早與遲；<br />守住初心行正路，<br />花開自有蝶來時。', '不要拿自己的進度跟別人比。每顆星都有自己的軌道，你只要守住初心、走正路，該來的會在對的時候來。'],
+            ['中平籤', '舊夢如書翻過頁，<br />新篇未寫莫心慌；<br />留白之處藏生機，<br />靜候靈感自天降。', '一個階段剛結束、新的還沒開始，空窗期讓人不安，但留白正是新故事的起點。先休息、先充電，靈感會自己敲門。'],
+            ['下籤', '夜深霧重路難明，<br />退後一步海天清；<br />莫在迷途強作主，<br />養精蓄銳待天晴。', '這支籤不是不好，而是提醒你先停一停。現在硬推容易看錯方向，先把自己照顧好、把資訊補齊，等霧散再出發，會走得更穩。'],
+            ['下籤', '訊號微弱莫強求，<br />干擾紛紛擾心頭；<br />關掉雜音聽內在，<br />真話往往在靜幽。', '最近外界的聲音太多、太雜，讓你難以判斷。這支籤建議你先遠離紛擾，靜下來聽自己內心的聲音，真正的答案通常很安靜。'],
+            ['下籤', '種子埋在寒冬裡，<br />不見花開莫斷腸；<br />和平要從心裡起，<br />守得雲開見暖陽。', '你播下的種可能還在土裡，暫時看不到成果，但它沒有消失。先把心安頓好、把和平放在心裡，時候到了，自然會發芽。']
+          ],
+          en: [
+            ['Best Lot', 'Starlight descends for the one who asks,<br />the clouds part and the moon appears.<br />Ask not how far the road ahead —<br />where your heart is at peace, there is your star.', 'What you are asking about is moving with the current, not against it. Like clouds opening to reveal the moon, there is no need to rush — walk steadily, and opportunity will draw near on its own. Keep your heart calm, and the answer will come sooner than you expect.'],
+            ['Best Lot', 'A light beyond the sky sends word,<br />a single spark of knowing opens the heart.<br />A seed of peace now sprouts —<br />what you seek comes along with fate.', 'This is a lot full of inspiration. Pay attention to the messages and coincidences that just happen to appear — they may be exactly the clue you need. You may take a brave step forward with what is in your heart.'],
+            ['Good Lot', 'A thousand scrolls of prophecy are worth less than one step taken;<br />under your feet, the green hills grow clearer with each stride.<br />Good flavour comes from a slow fire —<br />wait quietly, and the flowers will speak as they bloom.', 'Thinking is no substitute for one small step. Break your plan into small pieces and go slowly; when the rhythm is right, things will fall into place on their own.'],
+            ['Good Lot', 'A silent craft crosses the night sky;<br />when fate arrives, do not hurry it.<br />Meet the new turn with kindness,<br />and old knots melt like ice before a rainbow.', 'A new connection or turning point is drawing near. Do not rush to grasp it — welcome it with openness and goodwill first. Something that has long been stuck may slowly begin to loosen.'],
+            ['Good Lot', 'Within the book lies a chart of stars;<br />open it, and the heart widens its view.<br />For what you ask, seek counsel widely —<br />a guide is near; do not rely on yourself alone.', 'The answer may be hidden in a book, in some records, or in a single sentence from an elder. Search more, ask more, listen more, and you will find the missing piece of the puzzle.'],
+            ['Fair Lot', 'Clouds veil the watching eyes — do not fret;<br />the moon behind them has not vanished.<br />Hold through this stretch of wind and waves,<br />and once the clouds part, the road shines clearer.', 'Not seeing the direction now does not mean there is none. This is a season for settling and sorting, not for forcing a decision. When the clouds scatter, the road will be far clearer than it is today.'],
+            ['Fair Lot', 'Tides rise and fall by heaven’s rhythm;<br />in gain and loss, learn to loosen your grip.<br />Half effort, half waiting —<br />peace of mind is itself a good answer.', 'This lot reminds you: some things need waiting as well as effort. Do what you can do well, and leave the rest to time. Loosen your grip a little, and the outcome will not be a bad one.'],
+            ['Fair Lot', 'Every star keeps its own time in its orbit;<br />do not contend over early or late.<br />Hold to your first intention and walk the upright road,<br />and when the flowers open, butterflies will come.', 'Do not measure your progress against others. Every star has its own orbit; keep your original intention and walk the honest road, and what should come will arrive at the right time.'],
+            ['Fair Lot', 'An old dream turns like a finished page;<br />the new chapter is unwritten — do not panic.<br />Within the blank space hides new life;<br />sit quietly, and inspiration will descend.', 'One stage has just ended and the next has not begun; the in-between can feel unsettling, but blank space is exactly where a new story starts. Rest first, recharge, and inspiration will knock on its own.'],
+            ['Modest Lot', 'Deep night, heavy mist, the road hard to see;<br />step back, and sea and sky open wide.<br />Do not force a decision while lost —<br />rest, gather strength, and wait for clear weather.', 'This lot is not a bad one; it simply asks you to pause. Pushing hard now makes it easy to misjudge the direction. Care for yourself first, fill in what you do not yet know, and set out again when the mist clears — you will walk more steadily.'],
+            ['Modest Lot', 'The signal is faint — do not force it;<br />interference crowds in and troubles the heart.<br />Turn off the noise and listen within;<br />the truest words are usually quiet.', 'Lately there are too many voices outside, too much noise, and it clouds your judgement. This lot suggests stepping away from the commotion and listening to your own inner voice — the real answer is usually a quiet one.'],
+            ['Modest Lot', 'A seed buried in the cold of winter<br />shows no flower — do not grieve.<br />Peace begins within the heart;<br />keep watch through the clouds, and warm sun will appear.', 'The seed you planted may still be under the soil, with nothing to show yet — but it has not disappeared. Settle your heart first and keep peace within it; when the time comes, it will sprout on its own.']
+          ],
+          ja: [
+            ['大吉', '星の光は問う人のもとへ降り、<br />雲が晴れて月が現れる。<br />前途の遠さを問うなかれ——<br />心安らぐところに、あなたの星がある。', '尋ねていることは、流れに逆らわず順調に進んでいます。雲が晴れて月が現れるように、焦る必要はありません。落ち着いて歩けば、機会のほうが近づいてきます。心を安らかに保てば、答えは思ったより早く訪れるでしょう。'],
+            ['大吉', '天空の彼方から光が便りを届け、<br />ひらめきが心を開く。<br />平和の種は今まさに芽吹き、<br />求めるものは縁に乗ってやって来る。', 'とても霊感に満ちた籤です。「たまたま」現れるメッセージや偶然に目を向けてください。それこそが求めていた手がかりかもしれません。心の中のことに、勇気を持って一歩踏み出してよいでしょう。'],
+            ['吉', '千巻の預言より、一歩の歩み。<br />足もとの青い山は、歩くほどに清らか。<br />弱火でこそ本当の味が出る——<br />静かに待てば、花は自ら声を上げる。', '考えるばかりより、小さな一歩を。計画を小さく分けてゆっくり進めましょう。リズムが合えば、物事は自然と整っていきます。'],
+            ['吉', '音もなく飛ぶ円盤が夜空を渡る。<br />縁が来たら、急いでつかむな。<br />善意をもって新しい局面を迎えれば、<br />古い結び目は虹の前の氷のように溶ける。', '新しい縁や転機が近づいています。焦ってつかもうとせず、まず開かれた心と善意で迎えてください。長く滞っていたことが、少しずつほどけていくかもしれません。'],
+            ['吉', '書の中には星図がある。<br />開けば心開き、視界は広がる。<br />問うことは広く教えを請え——<br />貴人はそばにいる、自力だけに頼るな。', '答えは本の中、資料の中、あるいは先輩の一言の中に隠れているかもしれません。よく調べ、よく聞き、よく耳を傾ければ、欠けていたピースが見つかります。'],
+            ['中吉', '雲が目を覆っても焦るな、<br />月は雲の向こうで消えてはいない。<br />しばらくの風波を耐え抜けば、<br />雲が晴れた後の道はもっと明らか。', '今、方向が見えないのは、方向がないからではありません。今は沈んで整理する時期で、無理に決める時期ではありません。雲が散れば、道は今よりずっと明らかになります。'],
+            ['中吉', '潮の満ち引きは天のリズム、<br />得失のあいだで力を抜くことを学べ。<br />半分は努力、半分は待つこと——<br />心の平安こそ、良い答え。', '努力だけでなく、待つことも必要なことがあります。できることを丁寧にやり、あとは時間に任せましょう。少し力を抜けば、結果は悪くないはずです。'],
+            ['中吉', '星々はそれぞれ自分の時を持つ、<br />早い遅いを争うな。<br />初心を守り、正しい道を歩けば、<br />花開く時、蝶は自らやって来る。', '自分の進み具合を人と比べないでください。星にはそれぞれの軌道があります。初心を守り、正直な道を歩けば、来るべきものは正しい時に来ます。'],
+            ['中吉', '古い夢は読み終えたページのようにめくれ、<br />新しい章はまだ書かれていない——慌てるな。<br />余白の中に新しい命が隠れている。<br />静かに座れば、霊感は自ら降りてくる。', '一つの段階が終わり、次がまだ始まっていない空白の時期は不安かもしれませんが、余白こそ新しい物語の始まりです。まず休み、充電しましょう。霊感は自ら訪れます。'],
+            ['末吉', '夜は深く霧は重く、道は見えにくい。<br />一歩引けば、海と空は清く開ける。<br />迷いの中で無理に決めるな——<br />英気を養い、晴れを待て。', 'この籤は悪いのではなく、立ち止まるよう勧めています。今、強く押すと方向を見誤りがちです。まず自分を整え、足りない情報を補い、霧が晴れてから出発すれば、もっと穏やかに歩けます。'],
+            ['末吉', '信号は弱い——無理に求めるな。<br />干渉が押し寄せ、心を騒がせる。<br />雑音を消して内側に耳を澄ませば、<br />本当の言葉はいつも静かだ。', '最近は外の声が多すぎて、判断が曇りがちです。騒ぎから離れて、自分の内なる声に耳を澄ましてください。本当の答えはいつも静かなものです。'],
+            ['末吉', '寒い冬の土に埋もれた種は、<br />花を見せない——悲しむな。<br />平和は心の中から始まる。<br />雲の向こうを守り続ければ、暖かい陽が現れる。', '蒔いた種はまだ土の中で、成果は見えなくても、消えてはいません。まず心を落ち着け、平和を内に保ちましょう。時が来れば、自然と芽吹きます。']
+          ],
+          ko: [
+            ['대길', '별빛은 묻는 이에게 내려오고,<br />구름이 걷히며 달이 드러난다.<br />앞길이 얼마나 먼지 묻지 말라——<br />마음이 편안한 곳에 당신의 별이 있다.', '묻고 있는 일은 흐름을 거스르지 않고 순조롭게 가고 있습니다. 구름이 걷혀 달이 드러나듯 서두를 필요가 없습니다. 차분히 걸으면 기회가 먼저 다가옵니다. 마음을 편안히 하면 답은 예상보다 일찍 찾아올 것입니다.'],
+            ['대길', '하늘 저편의 빛이 소식을 전하고,<br />영감 한 점이 마음을 연다.<br />평화의 씨앗이 지금 돋아나니,<br />구하는 것은 인연 따라 온다.', '영감이 가득한 괘입니다. 「우연히」 나타나는 메시지와 우연에 주목하세요. 그것이 바로 찾던 단서일 수 있습니다. 마음속 일에 용기 내어 한 걸음 나아가도 좋습니다.'],
+            ['길', '천 권의 예언보다 한 걸음의 실천,<br />발밑의 푸른 산은 걸을수록 맑아진다.<br />약한 불에 진짜 맛이 우러나니——<br />조용히 기다리면 꽃은 스스로 소리 낸다.', '생각만 하기보다 작은 한 걸음을 내디디세요. 계획을 작게 나누어 천천히 가면 리듬이 맞아 일이 자연스럽게 풀립니다.'],
+            ['길', '소리 없는 비행체가 밤하늘을 건넌다.<br />인연이 오면 서둘러 잡지 말라.<br />선의로 새 국면을 맞이하면,<br />오래된 매듭은 무지개 앞 얼음처럼 녹는다.', '새로운 인연이나 전환점이 다가오고 있습니다. 서둘러 잡으려 하지 말고 열린 마음과 선의로 맞이하세요. 오래 막혔던 일이 조금씩 풀릴 수 있습니다.'],
+            ['길', '책 속에는 별지도가 있고,<br />펼치면 마음이 열리고 시야가 넓어진다.<br />묻는 일은 널리 가르침을 구하라——<br />귀인이 곁에 있으니 혼자 고집하지 말라.', '답은 책이나 자료, 혹은 선배의 한마디 속에 숨어 있을 수 있습니다. 더 찾아보고, 더 묻고, 더 들으면 빠진 퍼즐 조각을 찾을 것입니다.'],
+            ['중길', '구름이 눈을 가려도 조급해 말라,<br />달은 구름 뒤에서 사라지지 않았다.<br />잠시의 풍파를 견디면,<br />구름이 걷힌 뒤 길은 더욱 또렷하다.', '지금 방향이 보이지 않는 것은 방향이 없어서가 아닙니다. 지금은 가라앉고 정리할 때이지 억지로 결정할 때가 아닙니다. 구름이 흩어지면 길은 지금보다 훨씬 또렷해집니다.'],
+            ['중길', '밀물과 썰물은 하늘의 리듬,<br />얻고 잃음 사이에서 힘을 빼는 법을 배우라.<br />절반은 노력, 절반은 기다림——<br />마음의 평안이 곧 좋은 답이다.', '노력만이 아니라 기다림도 필요한 일이 있습니다. 할 수 있는 일을 잘하고 나머지는 시간에 맡기세요. 마음을 조금 놓으면 결과는 나쁘지 않을 것입니다.'],
+            ['중길', '별마다 자기 궤도의 때가 있으니,<br />이르고 늦음을 다투지 말라.<br />초심을 지키고 바른길을 걸으면,<br />꽃이 필 때 나비는 절로 온다.', '자신의 속도를 남과 비교하지 마세요. 별마다 자기 궤도가 있습니다. 초심을 지키고 정직한 길을 걸으면 올 것은 제때에 옵니다.'],
+            ['중길', '오래된 꿈은 다 읽은 페이지처럼 넘어가고,<br />새 장은 아직 쓰이지 않았다——당황하지 말라.<br />여백 속에 새 생명이 숨어 있으니,<br />조용히 앉으면 영감은 절로 내려온다.', '한 단계가 끝나고 다음이 아직 시작되지 않은 공백기는 불안할 수 있지만, 여백이야말로 새 이야기가 시작되는 곳입니다. 먼저 쉬고 충전하세요. 영감은 스스로 찾아옵니다.'],
+            ['말길', '밤은 깊고 안개는 짙어 길 보기 어렵다.<br />한 걸음 물러서면 바다와 하늘은 맑게 열린다.<br />길 잃은 채 억지로 결정하지 말라——<br />기운을 기르고 맑은 날을 기다리라.', '이 괘는 나쁜 것이 아니라 잠시 멈추라는 뜻입니다. 지금 억지로 밀면 방향을 잘못 보기 쉽습니다. 먼저 자신을 돌보고 부족한 정보를 채운 뒤, 안개가 걷히면 다시 출발하세요. 더 단단히 걸을 수 있습니다.'],
+            ['말길', '신호는 약하니 억지로 구하지 말라,<br />간섭이 몰려와 마음을 어지럽힌다.<br />잡음을 끄고 내면에 귀 기울이면,<br />진실한 말은 대개 조용하다.', '요즘 바깥의 목소리가 너무 많고 시끄러워 판단이 흐려지기 쉽습니다. 소란에서 벗어나 자신의 내면의 소리에 귀 기울이세요. 진짜 답은 대개 조용합니다.'],
+            ['말길', '추운 겨울 땅속에 묻힌 씨앗은,<br />꽃을 보여 주지 않는다——슬퍼하지 말라.<br />평화는 마음속에서 시작되니,<br />구름 너머를 지키면 따뜻한 해가 드러난다.', '뿌린 씨앗은 아직 흙 속에 있어 성과가 보이지 않더라도 사라진 것이 아닙니다. 먼저 마음을 가라앉히고 안에 평화를 지키세요. 때가 되면 스스로 싹틉니다.']
+          ],
+          es: [
+            ['Suerte Suprema', 'La luz de las estrellas desciende sobre quien pregunta,<br />las nubes se abren y aparece la luna.<br />No preguntes cuán lejos está el camino:<br />donde tu corazón está en paz, allí está tu estrella.', 'Lo que preguntas avanza con la corriente, no contra ella. Como las nubes que se abren ante la luna, no hace falta correr: camina con calma y la oportunidad se acercará sola. Mantén el corazón sereno y la respuesta llegará antes de lo que esperas.'],
+            ['Suerte Suprema', 'Una luz del más allá del cielo trae un mensaje,<br />una chispa de claridad abre el corazón.<br />Una semilla de paz brota ahora:<br />lo que buscas llega de la mano del destino.', 'Es una suerte llena de inspiración. Presta atención a los mensajes y coincidencias que aparecen por casualidad: podrían ser justo la pista que necesitas. Puedes dar un paso valiente en lo que llevas en el corazón.'],
+            ['Buena Suerte', 'Mil profecías valen menos que un paso dado;<br />bajo tus pies, las colinas se aclaran a cada zancada.<br />El buen sabor nace del fuego lento:<br />espera en silencio y las flores hablarán al abrirse.', 'Pensar no sustituye a un pequeño paso. Divide tu plan en partes pequeñas y avanza despacio; cuando el ritmo sea el adecuado, las cosas encajarán por sí solas.'],
+            ['Buena Suerte', 'Una nave silenciosa cruza el cielo nocturno;<br />cuando el destino llegue, no lo apresures.<br />Recibe el nuevo giro con bondad,<br />y los viejos nudos se derretirán como hielo ante el arcoíris.', 'Una nueva conexión o un giro se acerca. No corras a atraparlo: recíbelo primero con apertura y buena voluntad. Algo que llevaba tiempo atascado puede empezar a soltarse poco a poco.'],
+            ['Buena Suerte', 'Dentro del libro hay un mapa de estrellas;<br />ábrelo y el corazón ensancha su mirada.<br />Sobre lo que preguntas, pide consejo ampliamente:<br />hay una guía cerca, no te apoyes solo en ti.', 'La respuesta puede estar escondida en un libro, en unos documentos o en una frase de una persona mayor. Busca más, pregunta más, escucha más, y encontrarás la pieza que falta del rompecabezas.'],
+            ['Suerte Media', 'Las nubes velan tus ojos: no te inquietes;<br />la luna tras ellas no ha desaparecido.<br />Aguanta este tramo de viento y olas,<br />y cuando las nubes se abran, el camino brillará más claro.', 'No ver la dirección ahora no significa que no exista. Es tiempo de asentarse y ordenar, no de forzar una decisión. Cuando las nubes se dispersen, el camino se verá mucho más claro que hoy.'],
+            ['Suerte Media', 'Las mareas suben y bajan al ritmo del cielo;<br />entre ganar y perder, aprende a soltar.<br />Mitad esfuerzo, mitad espera:<br />la paz de la mente es ya una buena respuesta.', 'Esta suerte te recuerda que algunas cosas necesitan espera además de esfuerzo. Haz bien lo que puedes hacer y deja el resto al tiempo. Suelta un poco, y el resultado no será malo.'],
+            ['Suerte Media', 'Cada estrella tiene su tiempo en su órbita;<br />no contiendas por llegar antes o después.<br />Guarda tu intención primera y camina el camino recto,<br />y cuando las flores se abran, las mariposas vendrán.', 'No compares tu avance con el de otros. Cada estrella tiene su órbita; mantén tu intención original y camina con honestidad, y lo que debe venir llegará a su debido tiempo.'],
+            ['Suerte Media', 'Un viejo sueño pasa como una página terminada;<br />el nuevo capítulo no está escrito: no entres en pánico.<br />En el espacio en blanco se esconde vida nueva;<br />siéntate en silencio y la inspiración descenderá.', 'Una etapa acaba de terminar y la siguiente aún no empieza; el intermedio puede inquietar, pero el espacio en blanco es justo donde nace una historia nueva. Descansa primero, recarga fuerzas, y la inspiración llamará por sí sola.'],
+            ['Suerte Modesta', 'Noche profunda, niebla espesa, el camino apenas se ve;<br />da un paso atrás y el mar y el cielo se abren claros.<br />No fuerces una decisión estando perdido:<br />descansa, reúne fuerzas y espera el buen tiempo.', 'Esta suerte no es mala: simplemente te pide una pausa. Empujar fuerte ahora facilita equivocarse de dirección. Cuídate primero, completa la información que te falta y parte de nuevo cuando la niebla se levante: caminarás con más firmeza.'],
+            ['Suerte Modesta', 'La señal es débil: no la fuerces;<br />las interferencias se agolpan y turban el corazón.<br />Apaga el ruido y escucha hacia dentro;<br />las palabras más verdaderas suelen ser silenciosas.', 'Últimamente hay demasiadas voces fuera, demasiado ruido, y eso nubla tu juicio. Esta suerte sugiere alejarte del bullicio y escuchar tu voz interior: la verdadera respuesta suele ser una respuesta silenciosa.'],
+            ['Suerte Modesta', 'Una semilla enterrada en el frío del invierno<br />no muestra flor alguna: no te aflijas.<br />La paz comienza dentro del corazón;<br />aguarda tras las nubes y aparecerá el sol cálido.', 'La semilla que plantaste puede seguir bajo la tierra, sin nada visible todavía, pero no ha desaparecido. Asienta primero tu corazón y guarda la paz dentro de él; cuando llegue el momento, brotará por sí sola.']
+          ],
+          fr: [
+            ['Meilleur Sort', 'La lumière des étoiles descend sur celui qui demande,<br />les nuages s’ouvrent et la lune paraît.<br />Ne demande pas la longueur du chemin :<br />là où ton cœur est en paix se trouve ton étoile.', 'Ce que vous demandez avance avec le courant, non contre lui. Comme les nuages qui s’ouvrent devant la lune, inutile de courir : marchez calmement, et l’occasion s’approchera d’elle-même. Gardez le cœur serein, et la réponse viendra plus tôt que prévu.'],
+            ['Meilleur Sort', 'Une lumière d’au-delà du ciel apporte un message,<br />une étincelle de clarté ouvre le cœur.<br />Une graine de paix germe à présent :<br />ce que vous cherchez vient porté par le destin.', 'C’est un sort plein d’inspiration. Prêtez attention aux messages et aux coïncidences qui surgissent par hasard : ce pourrait être exactement l’indice qu’il vous faut. Vous pouvez faire un pas courageux dans ce que vous portez en votre cœur.'],
+            ['Bon Sort', 'Mille prophéties valent moins qu’un pas accompli ;<br />sous vos pieds, les collines s’éclaircissent à chaque pas.<br />La bonne saveur naît du feu lent :<br />attendez en silence, et les fleurs parleront en s’ouvrant.', 'Réfléchir ne remplace pas un petit pas. Découpez votre projet en petites parts et avancez lentement ; quand le rythme sera juste, les choses se mettront en place d’elles-mêmes.'],
+            ['Bon Sort', 'Un vaisseau silencieux traverse le ciel nocturne ;<br />quand le destin arrive, ne le pressez pas.<br />Accueillez le nouveau tournant avec bonté,<br />et les vieux nœuds fondront comme glace devant l’arc-en-ciel.', 'Un lien nouveau ou un tournant approche. Ne courez pas le saisir : accueillez-le d’abord avec ouverture et bienveillance. Quelque chose de bloqué depuis longtemps peut commencer à se dénouer doucement.'],
+            ['Bon Sort', 'Dans le livre se trouve une carte des étoiles ;<br />ouvrez-le, et le cœur élargit son regard.<br />Sur ce que vous demandez, cherchez largement conseil :<br />un guide est proche, ne comptez pas que sur vous-même.', 'La réponse se cache peut-être dans un livre, dans des documents, ou dans une phrase d’un aîné. Cherchez davantage, demandez davantage, écoutez davantage, et vous trouverez la pièce manquante du puzzle.'],
+            ['Sort Moyen', 'Les nuages voilent vos yeux : ne vous inquiétez pas ;<br />la lune derrière eux n’a pas disparu.<br />Traversez ce passage de vent et de vagues,<br />et quand les nuages se lèveront, la route brillera plus claire.', 'Ne pas voir la direction maintenant ne veut pas dire qu’il n’y en a pas. C’est un temps pour se poser et trier, non pour forcer une décision. Quand les nuages se disperseront, la route sera bien plus claire qu’aujourd’hui.'],
+            ['Sort Moyen', 'Les marées montent et descendent au rythme du ciel ;<br />entre gain et perte, apprenez à desserrer votre prise.<br />Moitié effort, moitié attente :<br />la paix de l’esprit est déjà une bonne réponse.', 'Ce sort vous rappelle que certaines choses demandent de l’attente autant que de l’effort. Faites bien ce que vous pouvez faire, et laissez le reste au temps. Relâchez un peu votre prise, et le résultat ne sera pas mauvais.'],
+            ['Sort Moyen', 'Chaque étoile a son temps sur son orbite ;<br />ne disputez pas de l’avance ou du retard.<br />Gardez votre intention première et marchez la voie droite,<br />et quand les fleurs s’ouvriront, les papillons viendront.', 'Ne comparez pas votre progression à celle des autres. Chaque étoile a son orbite ; gardez votre intention première et marchez honnêtement, et ce qui doit venir arrivera en son temps.'],
+            ['Sort Moyen', 'Un vieux rêve se tourne comme une page achevée ;<br />le nouveau chapitre n’est pas écrit : ne paniquez pas.<br />Dans l’espace blanc se cache une vie nouvelle ;<br />asseyez-vous en silence, et l’inspiration descendra.', 'Une étape vient de finir et la suivante n’a pas commencé ; l’entre-deux peut inquiéter, mais l’espace blanc est justement là où naît une histoire nouvelle. Reposez-vous d’abord, refaites vos forces, et l’inspiration frappera d’elle-même.'],
+            ['Sort Modeste', 'Nuit profonde, brume épaisse, la route à peine visible ;<br />reculez d’un pas, et la mer et le ciel s’ouvrent, limpides.<br />Ne forcez pas une décision en étant perdu :<br />reposez-vous, rassemblez vos forces, attendez le beau temps.', 'Ce sort n’est pas mauvais : il vous demande simplement une pause. Pousser fort maintenant, c’est risquer de se tromper de direction. Prenez soin de vous, complétez ce qui vous manque, et repartez quand la brume se lèvera : vous marcherez plus fermement.'],
+            ['Sort Modeste', 'Le signal est faible : ne le forcez pas ;<br />les interférences affluent et troublent le cœur.<br />Éteignez le bruit et écoutez au-dedans ;<br />les paroles les plus vraies sont souvent silencieuses.', 'Ces derniers temps, il y a trop de voix dehors, trop de bruit, et cela trouble votre jugement. Ce sort suggère de s’éloigner du tumulte et d’écouter votre voix intérieure : la vraie réponse est souvent une réponse silencieuse.'],
+            ['Sort Modeste', 'Une graine enfouie dans le froid de l’hiver<br />ne montre aucune fleur : ne vous affligez pas.<br />La paix commence au-dedans du cœur ;<br />veillez derrière les nuages, et le soleil chaud paraîtra.', 'La graine que vous avez plantée est peut-être encore sous la terre, sans rien de visible — mais elle n’a pas disparu. Apaisez d’abord votre cœur et gardez la paix en vous ; le moment venu, elle germera d’elle-même.']
+          ],
+          ru: [
+            ['Наилучший жребий', 'Звёздный свет нисходит на вопрошающего,<br />облака расходятся, и является луна.<br />Не спрашивай, как далёк путь:<br />где сердцу мирно — там твоя звезда.', 'То, о чём вы спрашиваете, движется по течению, а не против него. Как облака, открывающие луну, — спешить не нужно: идите спокойно, и возможность сама приблизится. Сохраняйте мир в сердце, и ответ придёт раньше, чем вы ждёте.'],
+            ['Наилучший жребий', 'Свет из-за края неба несёт весть,<br />искра прозрения открывает сердце.<br />Семя мира прорастает ныне —<br />искомое приходит вместе с судьбой.', 'Это жребий, полный вдохновения. Обратите внимание на сообщения и совпадения, которые появляются случайно, — возможно, это именно та подсказка, что вам нужна. В том, что у вас на сердце, можно смело сделать шаг вперёд.'],
+            ['Хороший жребий', 'Тысяча пророчеств стоит меньше одного шага;<br />под ногами зелёные холмы яснеют с каждым шагом.<br />Настоящий вкус рождается на медленном огне —<br />жди молча, и цветы заговорят, раскрываясь.', 'Размышления не заменят одного маленького шага. Разделите план на малые части и идите медленно; когда ритм будет верным, всё сложится само собой.'],
+            ['Хороший жребий', 'Безмолвный корабль пересекает ночное небо;<br />когда судьба приходит — не торопи её.<br />Встреть новый поворот с добротой,<br />и старые узлы растают, как лёд перед радугой.', 'Новая связь или поворот приближается. Не спешите её хватать — сначала встретьте её с открытостью и доброй волей. То, что давно застряло, может медленно начать распутываться.'],
+            ['Хороший жребий', 'В книге сокрыта карта звёзд;<br />открой её — и сердце расширит взгляд.<br />О том, что спрашиваешь, широко ищи совета:<br />проводник рядом, не полагайся только на себя.', 'Ответ может прятаться в книге, в записях или в одной фразе старшего. Ищите больше, спрашивайте больше, слушайте больше — и найдёте недостающий кусочек мозаики.'],
+            ['Средний жребий', 'Облака застилают глаза — не тревожься;<br />луна за ними не исчезла.<br />Пережди этот отрезок ветра и волн —<br />и когда облака разойдутся, дорога засияет яснее.', 'Не видеть направления сейчас — не значит, что его нет. Это время осесть и разобраться, а не насиловать решение. Когда облака рассеются, дорога будет куда яснее, чем сегодня.'],
+            ['Средний жребий', 'Приливы и отливы следуют ритму неба;<br />между обретением и потерей учись разжимать руку.<br />Половина — усилие, половина — ожидание:<br />мир в уме — уже хороший ответ.', 'Этот жребий напоминает: некоторым вещам нужно ожидание не меньше усилия. Делайте хорошо то, что можете, а остальное оставьте времени. Немного отпустите хватку — и исход не будет плохим.'],
+            ['Средний жребий', 'У каждой звезды своё время на своей орбите;<br />не спорь о раннем и позднем.<br />Храни первое намерение и иди прямым путём —<br />и когда цветы раскроются, бабочки прилетят сами.', 'Не сравнивайте свой прогресс с чужим. У каждой звезды своя орбита; храните первоначальное намерение и идите честно — и то, что должно прийти, придёт в своё время.'],
+            ['Средний жребий', 'Старый сон перевёрнут, как дочитанная страница;<br />новая глава не написана — не паникуй.<br />В белом пространстве прячется новая жизнь;<br />сядь в тишине — и вдохновение снизойдёт.', 'Один этап только что завершился, а следующий ещё не начался; промежуток может тревожить, но белое пространство — именно там, где рождается новая история. Сначала отдохните и наберитесь сил — вдохновение постучится само.'],
+            ['Скромный жребий', 'Глубокая ночь, густой туман, дорогу едва видно;<br />шаг назад — и море и небо открываются ясными.<br />Не насилуй решение, пока потерян:<br />отдохни, собери силы и жди ясной погоды.', 'Этот жребий не плох — он просто просит паузы. Сильно давить сейчас — легко ошибиться направлением. Сначала позаботьтесь о себе, восполните недостающее и отправляйтесь снова, когда туман рассеется: идти будет твёрже.'],
+            ['Скромный жребий', 'Сигнал слаб — не насилуй его;<br />помехи теснятся и тревожат сердце.<br />Выключи шум и слушай внутрь:<br />самые верные слова обычно тихи.', 'В последнее время снаружи слишком много голосов и шума, и это затуманивает суждение. Этот жребий советует отойти от суеты и слушать свой внутренний голос: настоящий ответ обычно тихий.'],
+            ['Скромный жребий', 'Семя, зарытое в зимний холод,<br />не показывает цветка — не печалься.<br />Мир начинается внутри сердца;<br />бодрствуй за облаками — и покажется тёплое солнце.', 'Посаженное вами семя, возможно, ещё под землёй, и пока ничего не видно, — но оно не исчезло. Сначала успокойте сердце и храните мир внутри; когда придёт время, оно прорастёт само.']
+          ],
+          ar: [
+            ['أفضل قرعة', 'ينزل نور النجوم على من يسأل،<br />وتنقشع الغيوم فيظهر القمر.<br />لا تسأل كم يبعد الطريق:<br />حيث يطمئن قلبك، هناك نجمك.', 'ما تسأل عنه يسير مع التيار لا ضده. وكما تنقشع الغيوم أمام القمر، لا حاجة إلى العجلة: امضِ بهدوء وستقترب الفرصة من تلقاء نفسها. حافظ على سكينة قلبك، وسيأتي الجواب أبكر مما تتوقع.'],
+            ['أفضل قرعة', 'نور من وراء السماء يحمل رسالة،<br />وشرارة بصيرة تفتح القلب.<br />بذرة سلام تنبت الآن:<br />ما تطلبه يأتي برفقة القدر.', 'هذه قرعة مليئة بالإلهام. انتبه إلى الرسائل والمصادفات التي تظهر صدفة، فقد تكون هي الدليل الذي تحتاجه بالضبط. يمكنك أن تخطو خطوة شجاعة في ما في قلبك.'],
+            ['قرعة جيدة', 'ألف نبوءة لا تساوي خطوة واحدة،<br />وتحت قدميك تتضح التلال الخضراء مع كل خطوة.<br />النكهة الحقيقية تولد من نار هادئة:<br />انتظر بصمت، وستتحدث الأزهار وهي تتفتح.', 'التفكير لا يعوّض خطوة صغيرة. قسّم خطتك إلى أجزاء صغيرة وامضِ ببطء؛ فحين يصح الإيقاع، ستترتب الأمور من تلقاء نفسها.'],
+            ['قرعة جيدة', 'مركبة صامتة تعبر سماء الليل؛<br />حين يأتي القدر، لا تستعجله.<br />استقبل المنعطف الجديد بلطف،<br />وستذوب العقد القديمة كالجليد أمام قوس المطر.', 'صلة جديدة أو منعطف يقترب. لا تسرع للإمساك به؛ استقبله أولًا بانفتاح وحسن نية. وما كان عالقًا منذ زمن قد يبدأ بالانفراج ببطء.'],
+            ['قرعة جيدة', 'في الكتاب خريطة نجوم،<br />افتحه فينفتح القلب ويتسع النظر.<br />في ما تسأل عنه اطلب المشورة واسعًا:<br />فالدليل قريب، لا تعتمد على نفسك وحدك.', 'قد يكون الجواب مختبئًا في كتاب أو في سجلات أو في جملة من شخص أكبر سنًا. ابحث أكثر واسأل أكثر وأنصت أكثر، وستجد القطعة الناقصة من الأحجية.'],
+            ['قرعة متوسطة', 'الغيوم تحجب عينيك فلا تقلق؛<br />القمر خلفها لم يختفِ.<br />اصبر على هذا المقطع من الريح والأمواج،<br />فحين تنقشع الغيوم سيشرق الطريق أوضح.', 'عدم رؤية الاتجاه الآن لا يعني أنه غير موجود. هذا وقت للاستقرار والترتيب، لا لفرض قرار. حين تتفرق الغيوم سيبدو الطريق أوضح بكثير من اليوم.'],
+            ['قرعة متوسطة', 'المد والجزر يتبعان إيقاع السماء؛<br />وبين الكسب والخسارة تعلّم أن ترخي قبضتك.<br />نصف جهد ونصف انتظار:<br />سكينة العقل جواب جيد بحد ذاتها.', 'تذكّرك هذه القرعة أن بعض الأمور تحتاج إلى الانتظار بقدر ما تحتاج إلى الجهد. افعل ما تستطيع فعله جيدًا واترك الباقي للزمن. أرخِ قبضتك قليلًا، ولن تكون النتيجة سيئة.'],
+            ['قرعة متوسطة', 'لكل نجم وقته في مداره؛<br />لا تنازع على المبكر والمتأخر.<br />احفظ نيتك الأولى وامضِ في الطريق المستقيم،<br />فحين تتفتح الأزهار ستأتي الفراشات.', 'لا تقارن تقدمك بتقدم غيرك. لكل نجم مداره؛ احفظ نيتك الأصلية وامضِ بصدق، وسيأتي ما يجب أن يأتي في وقته المناسب.'],
+            ['قرعة متوسطة', 'حلم قديم يُطوى كصفحة منتهية؛<br />والفصل الجديد لم يُكتب بعد: لا تفزع.<br />في الفراغ الأبيض تختبئ حياة جديدة؛<br />اجلس بصمت وسينزل الإلهام.', 'انتهت مرحلة للتو ولم تبدأ التالية بعد؛ قد يقلق ما بينهما، لكن الفراغ هو بالضبط حيث تولد قصة جديدة. استرح أولًا واشحن طاقتك، وسيطرق الإلهام بابك من تلقاء نفسه.'],
+            ['قرعة متواضعة', 'ليل عميق وضباب كثيف والطريق لا يكاد يُرى؛<br />تراجع خطوة فينفتح البحر والسماء صافيَين.<br />لا تفرض قرارًا وأنت تائه:<br />استرح واجمع قواك وانتظر صفاء الطقس.', 'هذه القرعة ليست سيئة؛ إنها تطلب منك فقط التوقف قليلًا. الضغط بقوة الآن يسهّل الخطأ في الاتجاه. اعتنِ بنفسك أولًا وأكمل ما ينقصك من معلومات، وانطلق مجددًا حين ينقشع الضباب: ستمشي بثبات أكبر.'],
+            ['قرعة متواضعة', 'الإشارة ضعيفة فلا تفرضها؛<br />والتداخلات تتزاحم وتزعج القلب.<br />أطفئ الضجيج وأنصت إلى داخلك؛<br />فأصدق الكلمات عادة هادئة.', 'في الآونة الأخيرة كثرت الأصوات في الخارج وكثر الضجيج، فغامت قدرتك على الحكم. تقترح هذه القرعة أن تبتعد عن الصخب وتنصت إلى صوتك الداخلي؛ فالجواب الحقيقي عادة جواب هادئ.'],
+            ['قرعة متواضعة', 'بذرة مدفونة في برد الشتاء<br />لا تُظهر زهرة: لا تحزن.<br />السلام يبدأ داخل القلب؛<br />اسهر خلف الغيوم وسيظهر دفء الشمس.', 'قد تكون البذرة التي زرعتها ما زالت تحت التراب ولا يظهر منها شيء بعد، لكنها لم تختفِ. هدّئ قلبك أولًا واحفظ السلام داخله؛ وحين يحين الوقت، ستنبت من تلقاء نفسها.']
+          ],
+          vi: [
+            ['Quẻ Thượng Thượng', 'Ánh sao giáng xuống người đang hỏi,<br />mây tan và trăng hiện ra.<br />Chớ hỏi đường phía trước bao xa:<br />nơi lòng an yên, đó là ngôi sao của bạn.', 'Điều bạn đang hỏi đang đi thuận dòng chứ không ngược dòng. Như mây tan để lộ mặt trăng, không cần vội vã — cứ đi vững vàng, cơ hội sẽ tự đến gần. Giữ lòng bình an, và câu trả lời sẽ đến sớm hơn bạn tưởng.'],
+            ['Quẻ Thượng Thượng', 'Một ánh sáng từ bên kia bầu trời mang tin đến,<br />một tia linh cảm mở lòng ra.<br />Hạt giống hòa bình giờ đang nảy mầm:<br />điều bạn tìm kiếm đến cùng với duyên phận.', 'Đây là quẻ đầy linh cảm. Hãy chú ý đến những thông điệp và trùng hợp tình cờ xuất hiện — chúng có thể chính là manh mối bạn cần. Bạn có thể dũng cảm bước thêm một bước trong điều ấp ủ trong lòng.'],
+            ['Quẻ Thượng', 'Ngàn lời tiên tri không bằng một bước đi;<br />dưới chân bạn, đồi xanh rõ dần theo từng bước.<br />Vị ngon thật sinh từ lửa nhỏ:<br />lặng lẽ chờ, hoa sẽ tự cất tiếng khi nở.', 'Suy nghĩ không thay thế được một bước nhỏ. Hãy chia kế hoạch thành từng phần nhỏ và đi chậm rãi; khi nhịp điệu đúng, mọi việc sẽ tự vào guồng.'],
+            ['Quẻ Thượng', 'Một con tàu lặng lẽ bay qua bầu trời đêm;<br />khi duyên phận đến, đừng vội nắm bắt.<br />Hãy đón bước ngoặt mới bằng lòng tốt,<br />và những nút thắt cũ sẽ tan như băng trước cầu vồng.', 'Một mối duyên mới hoặc một bước ngoặt đang đến gần. Đừng vội nắm lấy — hãy đón nhận nó trước bằng sự cởi mở và thiện ý. Điều bế tắc lâu nay có thể dần dần được tháo gỡ.'],
+            ['Quẻ Thượng', 'Trong sách có bản đồ sao;<br />mở ra, lòng mở và tầm nhìn rộng hơn.<br />Về điều bạn hỏi, hãy rộng lòng xin lời khuyên:<br />người dẫn đường ở gần, đừng chỉ dựa vào mình.', 'Câu trả lời có thể ẩn trong một cuốn sách, trong tài liệu, hoặc trong một câu nói của người đi trước. Tìm thêm, hỏi thêm, nghe thêm, bạn sẽ tìm thấy mảnh ghép còn thiếu.'],
+            ['Quẻ Trung Bình', 'Mây che mắt nhìn — đừng lo lắng;<br />mặt trăng sau mây chưa hề biến mất.<br />Hãy bền lòng qua đoạn gió sóng này,<br />và khi mây tan, đường sẽ sáng rõ hơn.', 'Không thấy hướng đi lúc này không có nghĩa là không có hướng. Đây là lúc lắng lại và sắp xếp, không phải lúc ép buộc quyết định. Khi mây tan, con đường sẽ rõ ràng hơn hôm nay rất nhiều.'],
+            ['Quẻ Trung Bình', 'Thủy triều lên xuống theo nhịp trời;<br />giữa được và mất, hãy học cách buông lỏng.<br />Nửa phần nỗ lực, nửa phần chờ đợi:<br />lòng bình an tự nó đã là câu trả lời tốt.', 'Quẻ này nhắc bạn: có những việc cần chờ đợi bên cạnh nỗ lực. Hãy làm tốt những gì bạn có thể làm, và phần còn lại hãy để cho thời gian. Buông lỏng một chút, kết quả sẽ không tệ.'],
+            ['Quẻ Trung Bình', 'Mỗi ngôi sao có thời của nó trên quỹ đạo riêng;<br />đừng tranh sớm hay muộn.<br />Giữ nguyên ý định ban đầu và đi con đường ngay thẳng,<br />và khi hoa nở, bướm sẽ tự tìm đến.', 'Đừng so sánh tiến độ của mình với người khác. Mỗi ngôi sao có quỹ đạo riêng; hãy giữ ý định ban đầu và đi một cách trung thực, điều cần đến sẽ đến đúng lúc.'],
+            ['Quẻ Trung Bình', 'Giấc mơ cũ lật qua như một trang sách đã đọc xong;<br />chương mới chưa được viết — đừng hoảng.<br />Trong khoảng trắng ẩn giấu sự sống mới;<br />ngồi lặng yên, linh cảm sẽ tự giáng xuống.', 'Một giai đoạn vừa kết thúc và giai đoạn tiếp theo chưa bắt đầu; khoảng giữa có thể khiến bạn bất an, nhưng khoảng trắng chính là nơi câu chuyện mới bắt đầu. Hãy nghỉ ngơi trước, nạp lại năng lượng, và linh cảm sẽ tự gõ cửa.'],
+            ['Quẻ Hạ', 'Đêm sâu, sương nặng, đường khó thấy;<br />lùi một bước, biển và trời mở ra trong trẻo.<br />Đừng ép quyết định khi đang lạc lối:<br />nghỉ ngơi, dưỡng sức và chờ trời quang.', 'Quẻ này không xấu; nó chỉ khuyên bạn tạm dừng. Đẩy mạnh lúc này dễ khiến bạn nhìn sai hướng. Hãy chăm sóc bản thân trước, bổ sung những gì còn thiếu, và khi sương tan hãy lên đường lại — bạn sẽ đi vững vàng hơn.'],
+            ['Quẻ Hạ', 'Tín hiệu yếu — đừng ép buộc;<br />nhiễu loạn dồn đến làm lòng rối.<br />Tắt tiếng ồn và lắng nghe vào trong;<br />lời chân thật thường rất yên lặng.', 'Gần đây có quá nhiều tiếng nói bên ngoài, quá nhiều ồn ào, khiến phán đoán của bạn bị mờ. Quẻ này gợi ý bạn tránh xa sự xô bồ và lắng nghe tiếng nói nội tâm — câu trả lời thật sự thường là một câu trả lời yên lặng.'],
+            ['Quẻ Hạ', 'Hạt giống chôn trong lạnh mùa đông<br />chưa cho thấy hoa — đừng buồn.<br />Hòa bình bắt đầu từ trong lòng;<br />hãy canh giữ sau mây, và nắng ấm sẽ hiện ra.', 'Hạt giống bạn gieo có thể vẫn nằm dưới đất, chưa thấy thành quả — nhưng nó không biến mất. Hãy an định lòng mình trước và giữ hòa bình trong tâm; khi thời điểm đến, nó sẽ tự nảy mầm.']
+          ],
+          id: [
+            ['Undian Terbaik', 'Cahaya bintang turun kepada yang bertanya,<br />awan terbuka dan bulan pun tampak.<br />Jangan tanyakan seberapa jauh jalan di depan:<br />di mana hatimu damai, di sanalah bintangmu.', 'Apa yang kamu tanyakan sedang berjalan searah arus, bukan melawannya. Seperti awan yang membuka jalan bagi bulan, tak perlu terburu-buru — berjalanlah dengan mantap, dan kesempatan akan mendekat dengan sendirinya. Jaga hatimu tetap tenang, dan jawaban akan datang lebih cepat dari yang kamu kira.'],
+            ['Undian Terbaik', 'Cahaya dari seberang langit membawa kabar,<br />satu percik ilham membuka hati.<br />Benih perdamaian kini bertunas:<br />apa yang kamu cari datang bersama takdir.', 'Ini undian yang penuh inspirasi. Perhatikan pesan dan kebetulan yang muncul begitu saja — bisa jadi itulah petunjuk yang kamu butuhkan. Kamu boleh melangkah dengan berani dalam hal yang ada di hatimu.'],
+            ['Undian Baik', 'Seribu nubuat tak sebanding satu langkah;<br />di bawah kakimu, bukit hijau makin jelas di setiap langkah.<br />Rasa sejati lahir dari api kecil:<br />tunggulah dalam diam, dan bunga akan berbicara saat mekar.', 'Berpikir tidak menggantikan satu langkah kecil. Bagi rencanamu menjadi bagian-bagian kecil dan berjalanlah perlahan; ketika ritmenya tepat, segala sesuatu akan tersusun dengan sendirinya.'],
+            ['Undian Baik', 'Sebuah wahana sunyi melintasi langit malam;<br />ketika takdir tiba, janganlah tergesa mengejarnya.<br />Sambutlah babak baru dengan kebaikan,<br />dan simpul lama akan meleleh seperti es di hadapan pelangi.', 'Sebuah hubungan baru atau titik balik sedang mendekat. Jangan terburu-buru meraihnya — sambut dulu dengan keterbukaan dan niat baik. Sesuatu yang lama macet bisa mulai terurai perlahan.'],
+            ['Undian Baik', 'Di dalam buku terdapat peta bintang;<br />buka ia, dan hati membuka pandangannya.<br />Tentang apa yang kamu tanyakan, carilah nasihat seluas-luasnya:<br />seorang penuntun ada di dekatmu, jangan hanya mengandalkan diri sendiri.', 'Jawaban mungkin tersembunyi di dalam buku, dalam catatan, atau dalam satu kalimat dari seorang yang lebih tua. Cari lebih banyak, tanya lebih banyak, dengar lebih banyak, dan kamu akan menemukan kepingan teka-teki yang hilang.'],
+            ['Undian Sedang', 'Awan menutupi pandanganmu — jangan cemas;<br />bulan di baliknya tidak menghilang.<br />Bertahanlah melewati rentang angin dan gelombang ini,<br />dan setelah awan berlalu, jalan akan bersinar lebih jelas.', 'Tidak melihat arah sekarang bukan berarti arah itu tidak ada. Ini masa untuk menetap dan menata, bukan untuk memaksakan keputusan. Ketika awan menyebar, jalan akan jauh lebih jelas daripada hari ini.'],
+            ['Undian Sedang', 'Pasang surut mengikuti irama langit;<br />di antara mendapat dan kehilangan, belajarlah melonggarkan genggaman.<br />Setengah usaha, setengah menunggu:<br />ketenangan batin itu sendiri jawaban yang baik.', 'Undian ini mengingatkanmu: ada hal yang membutuhkan menunggu di samping usaha. Kerjakan dengan baik apa yang bisa kamu kerjakan, dan serahkan sisanya pada waktu. Longgarkan sedikit genggamanmu, dan hasilnya tidak akan buruk.'],
+            ['Undian Sedang', 'Setiap bintang punya waktunya di orbitnya sendiri;<br />jangan berebut soal cepat atau lambat.<br />Pegang niat awalmu dan tempuh jalan yang lurus,<br />dan ketika bunga mekar, kupu-kupu akan datang.', 'Jangan bandingkan kemajuanmu dengan orang lain. Setiap bintang punya orbitnya sendiri; pegang niat awalmu dan berjalanlah dengan jujur, dan apa yang harus datang akan tiba pada waktunya.'],
+            ['Undian Sedang', 'Mimpi lama berbalik seperti halaman yang selesai dibaca;<br />bab baru belum ditulis — jangan panik.<br />Di ruang kosong tersembunyi kehidupan baru;<br />duduklah dalam diam, dan inspirasi akan turun.', 'Satu tahap baru saja berakhir dan tahap berikutnya belum dimulai; masa di antara bisa membuat gelisah, tetapi ruang kosong justru tempat cerita baru lahir. Beristirahatlah dulu, isi ulang tenaga, dan inspirasi akan mengetuk dengan sendirinya.'],
+            ['Undian Rendah', 'Malam pekat, kabut tebal, jalan sulit terlihat;<br />mundurlah selangkah, dan laut serta langit terbuka jernih.<br />Jangan paksakan keputusan saat tersesat:<br />beristirahatlah, kumpulkan tenaga, dan tunggu cuaca cerah.', 'Undian ini tidak buruk; ia hanya memintamu berhenti sejenak. Mendorong kuat sekarang membuat arah mudah salah dibaca. Rawat dirimu dulu, lengkapi informasi yang kurang, dan berangkat lagi saat kabut hilang — kamu akan berjalan lebih mantap.'],
+            ['Undian Rendah', 'Sinyalnya lemah — jangan dipaksakan;<br />gangguan berdesakan dan mengusik hati.<br />Matikan kebisingan dan dengarkan ke dalam;<br />kata yang paling benar biasanya sunyi.', 'Akhir-akhir ini terlalu banyak suara di luar, terlalu bising, dan itu mengaburkan penilaianmu. Undian ini menyarankan menjauh dari keramaian dan mendengarkan suara batinmu — jawaban yang sejati biasanya adalah jawaban yang sunyi.'],
+            ['Undian Rendah', 'Benih yang terkubur dalam dinginnya musim dingin<br />belum menunjukkan bunga — jangan bersedih.<br />Perdamaian dimulai dari dalam hati;<br />berjagalah di balik awan, dan matahari hangat akan tampak.', 'Benih yang kamu tanam mungkin masih di bawah tanah, belum terlihat hasilnya — tetapi ia tidak hilang. Tenangkan dulu hatimu dan jaga perdamaian di dalamnya; ketika waktunya tiba, ia akan bertunas dengan sendirinya.']
+          ]
+        };
+        var resultEl = document.getElementById('fortuneResult');
+        var levelEl = document.getElementById('fortuneLevel');
+        var poemEl = document.getElementById('fortunePoem');
+        var readingEl = document.getElementById('fortuneReading');
+        var btn = document.getElementById('fortuneBtn');
+        var againBtn = document.getElementById('fortuneAgainBtn');
+        if (!btn || !resultEl) return;
+        var current = -1;
+        function render() {
+          if (current < 0) return;
+          var L = FORTUNES[window.__fbLang] || FORTUNES.zh;
+          var f = L[current];
+          levelEl.textContent = f[0];
+          poemEl.innerHTML = f[1];
+          readingEl.textContent = f[2];
+        }
+        function draw() {
+          var L = FORTUNES[window.__fbLang] || FORTUNES.zh;
+          var i;
+          do { i = Math.floor(Math.random() * L.length); } while (L.length > 1 && i === current);
+          current = i;
+          render();
+          resultEl.hidden = false;
+          againBtn.hidden = false;
+        }
+        btn.addEventListener('click', draw);
+        againBtn.addEventListener('click', draw);
+        new MutationObserver(function () { render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      })();
+    </script>
+
   </body>
 </html>
