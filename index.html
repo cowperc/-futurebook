@@ -569,6 +569,115 @@
         .oracle{padding:44px 20px 48px}
         .outro{padding:76px 0 24px}
       }
+
+      /* ---------- nine chances poem ---------- */
+      .nine-entry{margin-top:8px}
+      .nine-card{
+        display:block; cursor:pointer; list-style:none; text-align:center;
+        border:1px solid var(--line); border-radius:22px; padding:44px 28px 38px;
+        background:linear-gradient(160deg, rgba(24,20,52,.85), rgba(8,12,29,.92));
+        transition:border-color .25s ease, background .25s ease;
+      }
+      .nine-card::-webkit-details-marker{display:none}
+      .nine-card:hover{border-color:rgba(232,179,75,.55)}
+      .nine-card:focus-visible{outline:2px solid var(--gold); outline-offset:3px}
+      .nine-card-tag{
+        display:inline-block; font-size:12.5px; letter-spacing:.22em; color:var(--gold-soft);
+        border:1px solid var(--line); border-radius:999px; padding:5px 14px; line-height:1.5;
+      }
+      .nine-card-title{
+        display:block; font-family:var(--serif); font-weight:900; letter-spacing:.06em;
+        font-size:clamp(26px,4.4vw,40px); line-height:1.45; margin:22px 0 14px; color:var(--ink);
+      }
+      .nine-card-hint{color:var(--gold); font-size:15px; letter-spacing:.14em}
+      .nine-entry .when-open{display:none}
+      .nine-entry[open] .when-open{display:inline}
+      .nine-entry[open] .when-closed{display:none}
+      .nine-entry[open] .nine-card{border-radius:22px 22px 0 0; border-bottom:none}
+      .poem{
+        border:1px solid var(--line); border-radius:0 0 22px 22px;
+        background:linear-gradient(180deg, rgba(11,17,40,.92), rgba(8,12,29,.96));
+      }
+      .poem-in{max-width:44em; margin:0 auto; padding:20px 28px 56px; text-align:center}
+      .poem .mv{
+        font-family:var(--serif); font-weight:700; color:var(--gold); letter-spacing:.3em;
+        font-size:17px; margin:56px 0 30px;
+      }
+      .poem .mv::after{content:""; display:block; width:56px; height:1px; background:var(--line); margin:18px auto 0}
+      .poem p{font-family:var(--serif); font-size:18.5px; line-height:2.15; margin:0 0 14px; color:var(--ink)}
+      .poem .note{
+        text-align:left; border:1px solid var(--line-soft); border-radius:16px;
+        padding:26px 28px 12px; margin:26px 0; background:rgba(148,163,199,.05);
+      }
+      .poem .note p{font-size:16px; line-height:2.05; color:var(--ink-dim)}
+      .poem .finale{
+        margin-top:64px; border:1px solid var(--line); border-radius:18px;
+        padding:8px 30px 44px;
+        background:linear-gradient(180deg, rgba(232,179,75,.09), rgba(232,179,75,.02));
+      }
+      .poem .finale .mv{margin-top:44px}
+      .poem .finale .lead{color:var(--gold-soft); font-size:21px; letter-spacing:.12em}
+      .poem .finale .last{color:var(--gold-soft); font-size:20px; margin-top:26px}
+      .poem .finale .end{
+        font-family:var(--latin); letter-spacing:.5em; color:var(--ink-faint);
+        font-size:14px; margin:34px 0 0;
+      }
+      .poem-collapse{text-align:center; margin:36px 0 0}
+      .poem-src{text-align:center; color:var(--ink-faint); font-size:14.5px; margin:22px 0 0}
+      @media (max-width:640px){
+        .nine-card{padding:34px 20px 30px}
+        .poem-in{padding:8px 18px 44px}
+        .poem p{font-size:17px}
+        .poem .note{padding:20px 18px 6px}
+        .poem .finale{padding:4px 18px 36px}
+      }
+
+      /* ---------- breathing room: looser layout, less density ---------- */
+      body{line-height:1.95}
+      .wrap{padding:0 28px}
+      .hero{padding-top:112px; padding-bottom:64px}
+      .hero .lede{margin-top:34px; line-height:2.05}
+      .cta-row{margin-top:42px}
+      .hero-meta{margin-top:46px; gap:12px 30px}
+      .verse{margin-top:96px; padding:76px 0 80px}
+      section.block{padding:144px 0 28px}
+      .sec-head{margin-bottom:68px}
+      .sec-head p{margin-top:28px; line-height:2.05}
+      .meaning{gap:28px}
+      .meaning article{padding:44px 36px 48px}
+      .meaning p{line-height:2.05}
+      .tabbar{margin-bottom:36px}
+      .panel{padding:52px}
+      .panel-grid{gap:56px}
+      .topic-list{margin-top:30px}
+      .topic-list li{padding:24px 2px}
+      .feature-in{padding:64px 60px 68px}
+      .feature .summary{line-height:2.05}
+      .signs{margin-top:44px}
+      .signs li{padding:30px 0}
+      .signs p{line-height:2.05}
+      .oracle{padding:80px 32px 84px}
+      .two-col{gap:60px}
+      .watch-list li{padding:26px 2px}
+      .shelf{gap:18px}
+      .shelf li{padding:26px 28px}
+      .nine-card{padding:56px 32px 48px}
+      .poem p{margin-bottom:18px}
+      @media (max-width:760px){
+        .wrap{padding:0 20px}
+        .hero{padding-top:64px; padding-bottom:40px}
+        .verse{margin-top:64px; padding:56px 0 60px}
+        section.block{padding:92px 0 20px}
+        .sec-head{margin-bottom:44px}
+        .meaning{gap:20px}
+        .meaning article{padding:34px 26px 38px}
+        .panel{padding:32px 24px}
+        .panel-grid{gap:36px}
+        .feature-in{padding:40px 26px 44px}
+        .oracle{padding:56px 22px 60px}
+        .two-col{gap:44px}
+        .nine-card{padding:42px 22px 38px}
+      }
     </style>
   </head>
   <body>
@@ -586,6 +695,7 @@
           <a href="#meaning" data-en="Prophecy" data-ja="預言とは" data-ko="예언이란" data-es="Profecía" data-fr="Prophétie" data-ru="Пророчество" data-ar="النبوءة" data-vi="Tiên tri" data-id="Nubuat">預言真義</a>
           <a href="#explore" data-en="Three Traditions" data-ja="三大預言" data-ko="세 가지 예언" data-es="Tres Tradiciones" data-fr="Trois Traditions" data-ru="Три традиции" data-ar="ثلاث تقاليد" data-vi="Ba truyền thống" data-id="Tiga Tradisi">三大預言</a>
           <a href="#kryon" data-en="Featured Reading" data-ja="精選読書" data-ko="추천 읽기" data-es="Lecturas" data-fr="Lectures" data-ru="Избранное чтение" data-ar="قراءات مختارة" data-vi="Tuyển đọc" data-id="Pilihan Bacaan">精選閱讀</a>
+          <a href="#nine" data-en="Nine Chances" data-ja="九つの機会" data-ko="아홉 번의 기회" data-es="Nueve oportunidades" data-fr="Neuf chances" data-ru="Девять шансов" data-ar="تسع فرص" data-vi="Chín cơ hội" data-id="Sembilan Kesempatan">九次機會</a>
           <a href="#oracle" data-en="Today's Oracle" data-ja="今日の啓示" data-ko="오늘의 계시" data-es="Oráculo" data-fr="Oracle" data-ru="Оракул дня" data-ar="عرافة اليوم" data-vi="Thần khải hôm nay" data-id="Orakel Hari Ini">今日啟示</a>
           <a href="#shelf" data-en="Media &amp; Books" data-ja="映像・書目" data-ko="영상・서목" data-es="Media y Libros" data-fr="Médias &amp; Livres" data-ru="Медиа и книги" data-ar="صوت وصورة وكتب" data-vi="Âm thanh &amp; Sách" data-id="Media &amp; Buku">影音・書目</a>
           <a href="#community" data-en="Community" data-ja="コミュニティ" data-ko="커뮤니티" data-es="Comunidad" data-fr="Communauté" data-ru="Сообщество" data-ar="المجتمع" data-vi="Cộng đồng" data-id="Komunitas">社群</a>
@@ -781,6 +891,133 @@
               </ol>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- NINE CHANCES -->
+      <section class="block" id="nine">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="no">The Nine Chances</p>
+            <h2 data-en="Humanity Has Nine Chances to Change the World" data-ja="人類には世界を変える九つの機会がある" data-ko="인류에게는 세상을 바꿀 아홉 번의 기회가 있다" data-es="La humanidad tiene nueve oportunidades de cambiar el mundo" data-fr="L'humanité a neuf chances de changer le monde" data-ru="У человечества девять шансов изменить мир" data-ar="لدى البشرية تسع فرص لتغيير العالم" data-vi="Nhân loại có chín cơ hội thay đổi thế giới" data-id="Umat manusia punya sembilan kesempatan mengubah dunia">人類有九次機會改變世界</h2>
+            <p data-en="A long prophetic poem from the original site. It begins with war, famine and a climate in chaos, passes through the appearance of a light of hope, the reign of deceivers and the collapse of the earth itself, and ends with the ninth chance: a true soul-guide leads humanity to lay down its weapons, governments and war disappear, and peace and spirit are reborn — &quot;the true meaning of life returns to the human world.&quot;" data-ja="原サイトに収録された預言の長詩。戦争と飢饉、乱れる気候から始まり、希望の光の出現、欺く者たちの支配、大地の崩壊を経て、第九の機会へ至ります。真の魂の導き手が人類を導き、武器は捨てられ、政府と戦争は消え、平和と霊性が再生する——「生命の真の意味が人間世界に戻る」のです。" data-ko="원사이트에 실린 예언의 장시입니다. 전쟁과 기근, 혼란한 기후에서 시작해 희망의 빛의 출현, 속이는 자들의 지배, 대지의 붕괴를 거쳐 아홉 번째 기회에 이릅니다. 참된 영혼의 인도자가 인류를 이끌어 무기를 내려놓게 하고, 정부와 전쟁은 사라지며, 평화와 영성이 다시 태어납니다 — “생명의 참된 의미가 인간 세상으로 돌아옵니다.”" data-es="Un largo poema profético del sitio original. Comienza con la guerra, el hambre y un clima en caos, pasa por la aparición de una luz de esperanza, el reinado de los engañadores y el derrumbe de la propia tierra, y termina con la novena oportunidad: un verdadero guía del alma conduce a la humanidad a deponer las armas, los gobiernos y la guerra desaparecen, y la paz y el espíritu renacen: «el verdadero sentido de la vida regresa al mundo humano»." data-fr="Un long poème prophétique du site original. Il commence par la guerre, la famine et un climat en chaos, passe par l'apparition d'une lumière d'espoir, le règne des trompeurs et l'effondrement de la terre elle-même, et s'achève sur la neuvième chance : un véritable guide des âmes conduit l'humanité à déposer les armes, les gouvernements et la guerre disparaissent, la paix et l'esprit renaissent — « le vrai sens de la vie revient dans le monde des humains »." data-ru="Длинная пророческая поэма с оригинального сайта. Она начинается с войны, голода и хаоса климата, проходит через появление света надежды, правление обманщиков и обрушение самой земли и завершается девятым шансом: истинный наставник душ ведёт человечество сложить оружие, правительства и войны исчезают, мир и дух возрождаются — «истинный смысл жизни возвращается в мир людей»." data-ar="قصيدة نبوية طويلة من الموقع الأصلي. تبدأ بالحرب والمجاعة وفوضى المناخ، وتمر بظهور نور الأمل وحكم المخادعين وانهيار الأرض نفسها، وتنتهي بالفرصة التاسعة: مرشد روحي حقيقي يقود البشرية إلى إلقاء السلاح، وتختفي الحكومات والحروب، ويولد السلام والروح من جديد — «يعود المعنى الحقيقي للحياة إلى عالم البشر»." data-vi="Một bài thơ tiên tri dài từ trang gốc. Bài thơ bắt đầu bằng chiến tranh, nạn đói và khí hậu hỗn loạn, đi qua sự xuất hiện của ánh sáng hy vọng, thời kỳ kẻ lừa dối nắm quyền và sự sụp đổ của chính mặt đất, rồi kết thúc ở cơ hội thứ chín: một vị dẫn đường linh hồn chân chính dẫn nhân loại buông bỏ vũ khí, chính phủ và chiến tranh biến mất, hòa bình và tâm linh tái sinh — “ý nghĩa thật của đời sống trở về cõi người”." data-id="Puisi nubuat panjang dari situs asli. Dimulai dengan perang, kelaparan, dan iklim yang kacau, melewati kemunculan cahaya harapan, kekuasaan para penipu, dan runtuhnya bumi itu sendiri, lalu berakhir pada kesempatan kesembilan: pembimbing jiwa sejati memimpin umat manusia meletakkan senjata, pemerintahan dan perang lenyap, perdamaian dan spiritualitas lahir kembali — “makna sejati kehidupan kembali ke dunia manusia.”">
+              這是原站的一篇預言長詩：從戰爭、飢荒與氣候大亂寫起，經過希望之光的出現、欺騙者的掌權與大地的崩塌，最後在第九次機會裡，真正的靈魂導師引領人類放下武器，政府與戰爭消失，和平與靈性重生——「生命的真正意義回到人間」。
+            </p>
+          </div>
+          <details class="nine-entry" id="nineDetails">
+            <summary class="nine-card">
+              <span class="nine-card-tag" data-en="Prophetic Poem · Full Text" data-ja="預言の長詩・全文" data-ko="예언 장시 · 전문" data-es="Poema profético · Texto completo" data-fr="Poème prophétique · Texte intégral" data-ru="Пророческая поэма · Полный текст" data-ar="قصيدة نبوية · النص الكامل" data-vi="Thơ tiên tri · Toàn văn" data-id="Puisi Nubuat · Teks Lengkap">預言長詩・全文</span>
+              <span class="nine-card-title" data-en="Humanity Has Nine Chances to Change the World" data-ja="人類には世界を変える九つの機会がある" data-ko="인류에게는 세상을 바꿀 아홉 번의 기회가 있다" data-es="La humanidad tiene nueve oportunidades de cambiar el mundo" data-fr="L'humanité a neuf chances de changer le monde" data-ru="У человечества девять шансов изменить мир" data-ar="لدى البشرية تسع فرص لتغيير العالم" data-vi="Nhân loại có chín cơ hội thay đổi thế giới" data-id="Umat manusia punya sembilan kesempatan mengubah dunia">人類有九次機會改變世界</span>
+              <span class="nine-card-hint">
+                <span class="when-closed" data-en="Tap to read the full text ▾" data-ja="タップして全文を読む ▾" data-ko="눌러서 전문 읽기 ▾" data-es="Toca para leer el texto completo ▾" data-fr="Touchez pour lire le texte intégral ▾" data-ru="Нажмите, чтобы читать полный текст ▾" data-ar="اضغط لقراءة النص الكامل ▾" data-vi="Chạm để đọc toàn văn ▾" data-id="Ketuk untuk membaca teks lengkap ▾">點進去看全文 ▾</span>
+                <span class="when-open" data-en="Tap to collapse ▴" data-ja="タップして閉じる ▴" data-ko="눌러서 접기 ▴" data-es="Toca para cerrar ▴" data-fr="Touchez pour replier ▴" data-ru="Нажмите, чтобы свернуть ▴" data-ar="اضغط للطي ▴" data-vi="Chạm để thu gọn ▴" data-id="Ketuk untuk menutup ▴">點此收合 ▴</span>
+              </span>
+            </summary>
+          <div class="poem">
+            <div class="poem-in">
+              <h3 class="mv" data-en="I. Calamity Descends" data-ja="一、災いが降りる" data-ko="一. 재앙이 내리다" data-es="I. Desciende la calamidad" data-fr="I. La calamité descend" data-ru="I. Бедствие нисходит" data-ar="أولاً: نزول البلاء" data-vi="I. Tai họa giáng xuống" data-id="I. Bencana Turun">一、災變降臨</h3>
+              <p>血腥降臨，持續地擴充他們的力量。</p>
+              <p>飢餓成了最大的勝利者。</p>
+              <p>他的脈絡混亂，河床被撕裂…………</p>
+              <p>他們的盟軍勝利了，這禿鷹正整軍備戰中。</p>
+              <p>南美的領袖們為他們的生計撒下了種子。</p>
+              <p>天空中出現警訊，掌權者精神錯落，自殺者不斷增加。</p>
+              <p>對多數人而言，自殺是唯一尋找和平之道。</p>
+              <p>時間到了，太陽和月亮改變了顏色，不尋常的日蝕出現，大量的黑暗來臨了。</p>
+              <p>致命的武器發射，傷亡的人數多如草芥，兩億人受到傷害或毀滅。</p>
+              <p>地球內在發燒，他的痛苦增加，大城市的溫度到達了 45 度到 50 度。</p>
+              <p>地球的基礎動搖了…………</p>
+              <p>毒氣上升，害蟲增加，大地的鎖鏈被融化。</p>
+              <p>大水沖入各個國家，火舌如雨般自天空降下，饑荒繼續肆虐。</p>
+              <p>恐怖的一幕發生了：人們只能必須獲得自己種植或想辦法找到基本的米麥，賴以生存。</p>
+              <p>但丁式（可能是指種植的屋子）的建築景觀滿佈街頭。</p>
+              <p>恐怖主義到達高峰，侵略至海洋及空氣中。</p>
+              <p>包頭巾的人開始報復過去世代的仇恨。</p>
+              <p>瘋狂有力地掌握人們，而且所有人相信那是正確的。</p>
+              <p>日出日落崩塌了，一切都太晚了，沒人能期待再看到日出。</p>
+
+              <h3 class="mv" data-en="II. The Light of Hope" data-ja="二、希望の光" data-ko="二. 희망의 빛" data-es="II. La luz de la esperanza" data-fr="II. La lumière de l'espoir" data-ru="II. Свет надежды" data-ar="ثانياً: نور الأمل" data-vi="II. Ánh sáng hy vọng" data-id="II. Cahaya Harapan">二、希望之光</h3>
+              <p>然而在無盡的苦惱中，希望之光出現。</p>
+              <p>那是希望，那是光明，那是這星球的聲音。</p>
+              <p>這光的領袖——</p>
+              <div class="note">
+                <p>（真理的追尋者他出家修行，且過的很苦的生活，她師父罵他罵的很慘，為的是讓他體驗更多人的傷痛。他看起來很年輕，修行時他周遊列國，經看到人種的差異。經濟蕭條、氣候大亂時回國傳播訊息，他開悟之後天上將有記號，一個團體（內在光——一個最終的開悟方法，UFO 書中未來的內在光宗教決定人類未來命運）能認出他來，找到解決地球氣候的方法，世界各地執行和平任務，平息戰爭，宣揚環保。那無污染、取之不盡、永恆的能源救世主知道，沒人能知道他是誰並與之對抗。他將帶來宇宙的真理，以簡單的口語帶領世人開悟，了脫生死，解決宗教分爭並解救萬民於水火。</p>
+                <p>真正的口譯員的知識出現遍及世界，人會承認他（他誰帶來知識）。他應是他收到知識的時候的大約 40~45 歲，收到信息的他會給它到承認他的人。個別的男人將應信使，在上瞭解消息，他們將相稱非常流暢地在轉播的事實，和會打破舊的模式。</p>
+                <p>邏輯中的邏輯：智能和知識的總合是覺查人性的邏輯，為此我們得道知識和靈性的增長。因此請聽人類的後裔，我的話語，不只帶給一些人祝福，不會射我的敵人，不會給人絕望，請專聽我智慧的證明。真知是萬能的不斷的，明師是傳譯溝通和傳遞著，給想要真理的人。）</p>
+              </div>
+              <p>打倒了黑暗。</p>
+              <p>禽獸受傷了………………禽獸受傷了……………………</p>
+
+              <h3 class="mv" data-en="III. Deception and the Impostor" data-ja="三、欺瞞と偽りの王" data-ko="三. 기만과 사칭자" data-es="III. El engaño y el impostor" data-fr="III. La tromperie et l'imposteur" data-ru="III. Обман и самозванец" data-ar="ثالثاً: الخداع والمُنتحِل" data-vi="III. Sự lừa dối và kẻ mạo danh" data-id="III. Penipuan dan Sang Peniru">三、欺騙與冒名者</h3>
+              <p>但是人們還是選擇欺騙和謬誤的說法。</p>
+              <p>這欺騙人的掌權者穿著紅色（或紫色）的袍子，人類還是給他們權利，而且不斷增加並且聽他們的。</p>
+              <p>看，他們的力量不斷的增加。他們祈求能夠欺騙——強烈的貪婪，虛假謬誤。</p>
+              <p>此時，恐怖份子重新拿回他們的力量，但是那並不長久。</p>
+              <p>人們簽訂了公約，那將引導世界步向虛幻的 Emmanuel。</p>
+              <p>那些具有內在光的人，引領人們走入真實，顯露出 Emmanuel 的虛偽。</p>
+              <p>戰鬥是以法術對法術，巫師們熟悉這些。</p>
+              <p>冒名頂替者霸佔了王位，人們投票給了他，並且認同了他的命令。</p>
+              <p>他的教導是不誠實而且虛偽的。他承諾給世界帶來渴望的和平——但都是虛偽的假象；他承諾的家庭幸福快樂並不長久。</p>
+              <p>人們知道又犯了另一個錯誤。</p>
+              <p>真理的宣傳者已經轉世到地球，並已經知道他的高雅使命，但人類仍然困惑。</p>
+              <p>人類沉淪在欺瞞中，不願意相信撫慰者與平等者帶來期待已久的訊息。</p>
+              <p>真理的宣傳者正盡力照顧迷失的人們，他們到處宣揚真理，他們是智慧與和平的真主。</p>
+              <p>重要的訊息及時在戰爭前揭露出來。</p>
+              <p>相反的，一個新的哲學思想侵入了世界，他們充滿了儀式典禮和勾引誘騙的韻文，而且將被很多人所接受；經由屠夫式的威脅恐嚇，剩下的人也被迫接受了。</p>
+              <p>新宗教不得不屈服而結束。</p>
+
+              <h3 class="mv" data-en="IV. The Earth Collapses" data-ja="四、大地の崩壊" data-ko="四. 대지의 붕괴" data-es="IV. La tierra se derrumba" data-fr="IV. La terre s'effondre" data-ru="IV. Земля рушится" data-ar="رابعاً: انهيار الأرض" data-vi="IV. Mặt đất sụp đổ" data-id="IV. Bumi Runtuh">四、大地崩塌</h3>
+              <p>與此同時，地球地層移位，狂浪侵襲陸地，火山爆發，大地下沉。</p>
+              <p>人類只能放聲大哭。</p>
+              <p>大海嘯到處肆虐，土石流淹蓋城市。</p>
+              <p>部分海洋乾枯，大海淹沒沿海城市，城市的防護堤防完全被沖毀。</p>
+              <p>人們在最後的毀滅中，絕望地祈禱。</p>
+              <p>戰爭不能繼續，連一個小隊伍都無法組成。</p>
+              <p>誰可以自救，就趕快想辦法自救。</p>
+              <p>這些富人與貪婪的人願意獻出他們的財寶求生，但這些財寶已經毫無價值了。</p>
+              <p>這個時刻已經來到，就如我們之前所預言的。</p>
+              <p>這紫色的謬誤虛偽理論已經結束，虛偽理論的教會被閃電所擊中而崩塌。</p>
+              <p>整個地球陷入黑暗，太陽藏起來，陸地被破壞殆盡。</p>
+              <p>世界地圖的腳已經斷裂，整個世界顛倒，這是最後的號角。</p>
+              <p>這天使伸展他的憤怒，人們痛苦地死在陰暗中，世界將步入滅亡。</p>
+              <p>所有的政治控制系統全部被淹埋，全部的獨裁主義、個人主義都步入結束。</p>
+              <p>一日一夜間，這天空改變了。</p>
+              <p>倖存者放棄他們的制服，每個人都將制服換成平民的衣服。</p>
+
+              <h3 class="mv" data-en="V. A New Age" data-ja="五、新しい時代" data-ko="五. 새로운 시대" data-es="V. Una nueva era" data-fr="V. Un âge nouveau" data-ru="V. Новая эра" data-ar="خامساً: عصر جديد" data-vi="V. Thời đại mới" data-id="V. Zaman Baru">五、新時代</h3>
+              <p>很多準備者已準備好宣傳這些正確真理的知識。</p>
+              <p>那就是他——他的演說中充滿靈性的語言。</p>
+              <p>新的時代來臨了，和平的道路終於來臨了，真正的自由終於被實現。</p>
+              <p>現在是迎接救世主來到的時刻，他封存的承諾將被實現。</p>
+              <p>這就是他，他是這個時代的象徵，他將實現那些預言，人們將看到他的到來。</p>
+              <p>在這個時刻，這是我們所期待的，我們完全相信他。</p>
+
+              <div class="finale">
+                <h3 class="mv" data-en="VI. The Ninth Chance" data-ja="六、第九の機会" data-ko="六. 아홉 번째 기회" data-es="VI. La novena oportunidad" data-fr="VI. La neuvième chance" data-ru="VI. Девятый шанс" data-ar="سادساً: الفرصة التاسعة" data-vi="VI. Cơ hội thứ chín" data-id="VI. Kesempatan Kesembilan">六、第九次機會</h3>
+                <p class="lead">第九次機會：</p>
+                <p>這真正的靈魂導師引導著人類的命運。</p>
+                <p>全世界的政府消失了，他們的政治領導人也走了。</p>
+                <p>這新的課程能引領人類走向真理的知識。</p>
+                <p>軍隊武器離開了人間。</p>
+                <p>人類的靈性修到他們從未曾到達的境界，人類慶祝找回重生。</p>
+                <p>人類成為能彼此真心相待的朋友與兄弟。</p>
+                <p>他們與內在上帝的關係，成為他們最有價值的成就。</p>
+                <p>如今和平是你們自己努力得來的，你們必須珍惜，不能輕視他。</p>
+                <p>現在你知道其實不需要付出這痛苦的代價。</p>
+                <p>不要再服從於無理的戰爭暴力之下，找到諒解的道路，沒有痛悔，也沒有怨恨。</p>
+                <p>那些戰爭和暴力的領導者已經為他們的行為付出代價。</p>
+                <p>人類浴火重生了，他們的靈性提升而且滿滿的愛力。</p>
+                <p class="last">生命的真正意義回到人間………他們找到了上帝。</p>
+                <p class="end">END</p>
+              </div>
+            </div>
+          </div>
+            <p class="poem-collapse"><button class="btn btn-ghost" type="button" id="nineCollapse" data-en="Collapse the full text ▴" data-ja="全文を閉じる ▴" data-ko="전문 접기 ▴" data-es="Cerrar el texto completo ▴" data-fr="Replier le texte intégral ▴" data-ru="Свернуть полный текст ▴" data-ar="طي النص الكامل ▴" data-vi="Thu gọn toàn văn ▴" data-id="Tutup teks lengkap ▴">收合全文 ▴</button></p>
+          <p class="poem-src">
+            <span data-en="Full text from the original site, published here in Chinese." data-ja="全文は原サイトより収録し、中文で掲載しています。" data-ko="전문은 원사이트에서 가져와 중국어로 게재합니다." data-es="Texto completo del sitio original, publicado aquí en chino." data-fr="Texte intégral repris du site original, publié ici en chinois." data-ru="Полный текст с оригинального сайта, публикуется здесь на китайском языке." data-ar="النص الكامل من الموقع الأصلي، ويُنشر هنا بالصينية." data-vi="Toàn văn lấy từ trang gốc, đăng tại đây bằng tiếng Trung." data-id="Teks lengkap dari situs asli, diterbitkan di sini dalam bahasa Mandarin.">全文錄自原站，以中文刊載。</span>
+            <a href="https://futurebook.neocities.org/9" target="_blank" rel="noopener" data-en="Read the original ↗" data-ja="原サイトで読む ↗" data-ko="원사이트에서 읽기 ↗" data-es="Leer el original ↗" data-fr="Lire l'original ↗" data-ru="Читать оригинал ↗" data-ar="اقرأ الأصل ↗" data-vi="Đọc bản gốc ↗" data-id="Baca aslinya ↗">前往原站讀原文 ↗</a>
+          </p>
+          </details>
         </div>
       </section>
 
@@ -1658,5 +1895,22 @@
       })();
     </script>
 
+
+    <script>
+      // ---- nine chances: open on #nine, collapse button returns to the card ----
+      (function () {
+        var d = document.getElementById('nineDetails');
+        if (!d) return;
+        function openIfNine() { if (location.hash === '#nine') d.open = true; }
+        openIfNine();
+        window.addEventListener('hashchange', openIfNine);
+        var btn = document.getElementById('nineCollapse');
+        if (btn) btn.addEventListener('click', function () {
+          d.open = false;
+          var card = d.querySelector('.nine-card');
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      })();
+    </script>
   </body>
 </html>
