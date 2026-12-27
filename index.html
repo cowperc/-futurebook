@@ -680,6 +680,84 @@
         .two-col{gap:44px}
         .nine-card{padding:42px 22px 38px}
       }
+
+      /* ---------- password of light article ---------- */
+      .light-entry{margin-top:8px}
+      .light-card{
+        display:block; cursor:pointer; list-style:none; text-align:center;
+        border:1px solid var(--line); border-radius:22px; padding:56px 32px 48px;
+        background:linear-gradient(160deg, rgba(24,20,52,.85), rgba(8,12,29,.92));
+        transition:border-color .25s ease, background .25s ease;
+      }
+      .light-card::-webkit-details-marker{display:none}
+      .light-card:hover{border-color:rgba(232,179,75,.55)}
+      .light-card:focus-visible{outline:2px solid var(--gold); outline-offset:3px}
+      .light-card-tag{
+        display:inline-block; font-size:12.5px; letter-spacing:.22em; color:var(--gold-soft);
+        border:1px solid var(--line); border-radius:999px; padding:5px 14px; line-height:1.5;
+      }
+      .light-card-title{
+        display:block; font-family:var(--serif); font-weight:900; letter-spacing:.1em;
+        font-size:clamp(30px,5vw,46px); line-height:1.45; margin:24px 0 16px; color:var(--ink);
+      }
+      .light-card-sub{
+        display:block; font-family:var(--serif); color:var(--ink-dim);
+        font-size:clamp(16px,2.4vw,19px); line-height:2; margin:0 auto 22px; max-width:36em;
+      }
+      .light-card-hint{color:var(--gold); font-size:15px; letter-spacing:.14em}
+      .light-entry .when-open{display:none}
+      .light-entry[open] .when-open{display:inline}
+      .light-entry[open] .when-closed{display:none}
+      .light-entry[open] .light-card{border-radius:22px 22px 0 0; border-bottom:none}
+      .light-body{
+        border:1px solid var(--line); border-radius:0 0 22px 22px;
+        background:linear-gradient(180deg, rgba(11,17,40,.92), rgba(8,12,29,.96));
+      }
+      .light-in{max-width:46em; margin:0 auto; padding:28px 32px 64px}
+      .light-in .mv{
+        font-family:var(--serif); font-weight:700; color:var(--gold); letter-spacing:.24em;
+        font-size:18px; margin:64px 0 30px; text-align:center;
+      }
+      .light-in .mv:first-child{margin-top:36px}
+      .light-in .mv::after{content:""; display:block; width:56px; height:1px; background:var(--line); margin:18px auto 0}
+      .light-in p{font-family:var(--serif); font-size:18.5px; line-height:2.25; margin:0 0 30px; color:var(--ink)}
+      .light-in p.key{
+        text-align:center; color:var(--gold-soft); font-size:clamp(20px,3vw,24px);
+        line-height:2.1; margin:44px auto; max-width:30em;
+      }
+      .light-in p.intro-line{color:var(--ink-dim); margin-bottom:22px}
+      .light-colors{list-style:none; margin:0 0 34px; padding:0; display:grid; gap:18px}
+      .light-colors li{
+        position:relative; font-family:var(--serif); font-size:17.5px; line-height:2.1;
+        color:var(--ink); padding:22px 26px 22px 52px;
+        border:1px solid var(--line-soft); border-radius:16px; background:rgba(148,163,199,.04);
+      }
+      html[dir="rtl"] .light-colors li{padding:22px 52px 22px 26px}
+      .light-colors li::before{
+        content:""; position:absolute; top:34px; inset-inline-start:24px;
+        width:14px; height:14px; border-radius:50%;
+      }
+      .light-colors li:nth-child(1)::before{background:linear-gradient(135deg,#ffffff,#e8b34b)}
+      .light-colors li:nth-child(2)::before{background:linear-gradient(135deg,#4da3ff,#1fae7a)}
+      .light-colors li:nth-child(3)::before{background:linear-gradient(135deg,#9d8cff,#c2183f)}
+      .light-colors li:nth-child(4)::before{background:#ff8a3c}
+      .light-colors li:nth-child(5)::before{background:linear-gradient(135deg,#ffb3c8,#9b6dd6)}
+      .light-colors li:nth-child(6)::before{background:linear-gradient(135deg,#7fe3c0,#e63946)}
+      .light-signoff{
+        text-align:center; color:var(--gold-soft); letter-spacing:.08em;
+        border-top:1px solid var(--line-soft); padding-top:36px; margin-top:56px;
+      }
+      .light-collapse{text-align:center; margin:40px 0 0}
+      :is(html[lang="en"], html[lang="es"], html[lang="fr"], html[lang="ru"], html[lang="vi"], html[lang="id"]) .light-in p,
+      :is(html[lang="en"], html[lang="es"], html[lang="fr"], html[lang="ru"], html[lang="vi"], html[lang="id"]) .light-colors li{font-family:var(--latin); line-height:1.95}
+      :is(html[lang="en"], html[lang="es"], html[lang="fr"], html[lang="ru"], html[lang="vi"], html[lang="id"], html[lang="ar"]) .light-in .mv{letter-spacing:.1em}
+      @media (max-width:640px){
+        .light-card{padding:42px 22px 38px}
+        .light-in{padding:12px 20px 48px}
+        .light-in p{font-size:17px}
+        .light-colors li{font-size:16.5px; padding:20px 20px 20px 46px}
+        html[dir="rtl"] .light-colors li{padding:20px 46px 20px 20px}
+      }
     </style>
   </head>
   <body>
@@ -698,6 +776,7 @@
           <a href="#explore" data-en="Three Traditions" data-ja="三大預言" data-ko="세 가지 예언" data-es="Tres Tradiciones" data-fr="Trois Traditions" data-ru="Три традиции" data-ar="ثلاث تقاليد" data-vi="Ba truyền thống" data-id="Tiga Tradisi">三大預言</a>
           <a href="#kryon" data-en="Featured Reading" data-ja="精選読書" data-ko="추천 읽기" data-es="Lecturas" data-fr="Lectures" data-ru="Избранное чтение" data-ar="قراءات مختارة" data-vi="Tuyển đọc" data-id="Pilihan Bacaan">精選閱讀</a>
           <a href="#nine" data-en="Nine Chances" data-ja="九つの機会" data-ko="아홉 번의 기회" data-es="Nueve oportunidades" data-fr="Neuf chances" data-ru="Девять шансов" data-ar="تسع فرص" data-vi="Chín cơ hội" data-id="Sembilan Kesempatan">九次機會</a>
+          <a href="#light" data-en="Password of Light" data-ja="光のパスワード" data-ko="빛의 비밀번호" data-es="Contraseña de la luz" data-fr="Mot de passe de la lumière" data-ru="Пароль света" data-ar="كلمة سر النور" data-vi="Mật khẩu của ánh sáng" data-id="Kata Sandi Cahaya">光的密碼</a>
           <a href="#oracle" data-en="Today's Oracle" data-ja="今日の啓示" data-ko="오늘의 계시" data-es="Oráculo" data-fr="Oracle" data-ru="Оракул дня" data-ar="عرافة اليوم" data-vi="Thần khải hôm nay" data-id="Orakel Hari Ini">今日啟示</a>
           <a href="#shelf" data-en="Media &amp; Books" data-ja="映像・書目" data-ko="영상・서목" data-es="Media y Libros" data-fr="Médias &amp; Livres" data-ru="Медиа и книги" data-ar="صوت وصورة وكتب" data-vi="Âm thanh &amp; Sách" data-id="Media &amp; Buku">影音・書目</a>
           <a href="#community" data-en="Community" data-ja="コミュニティ" data-ko="커뮤니티" data-es="Comunidad" data-fr="Communauté" data-ru="Сообщество" data-ar="المجتمع" data-vi="Cộng đồng" data-id="Komunitas">社群</a>
@@ -1019,6 +1098,57 @@
             <span data-en="Full text from the original site; the translations follow the original passage by passage." data-ja="全文は原サイトより収録し、訳文は原文に段落ごとに従っています。" data-ko="전문은 원사이트에서 가져왔으며, 번역은 원문을 문단마다 따릅니다." data-es="Texto completo del sitio original; las traducciones siguen el original pasaje a pasaje." data-fr="Texte intégral repris du site original ; les traductions suivent l’original passage par passage." data-ru="Полный текст с оригинального сайта; переводы следуют оригиналу абзац за абзацем." data-ar="النص الكامل من الموقع الأصلي؛ وتتبع الترجمات الأصل فقرةً فقرة." data-vi="Toàn văn lấy từ trang gốc; bản dịch theo nguyên văn từng đoạn." data-id="Teks lengkap dari situs asli; terjemahannya mengikuti aslinya paragraf demi paragraf.">全文錄自原站，譯文依原文逐段翻譯。</span>
             <a href="https://futurebook.neocities.org/9" target="_blank" rel="noopener" data-en="Read the original ↗" data-ja="原サイトで読む ↗" data-ko="원사이트에서 읽기 ↗" data-es="Leer el original ↗" data-fr="Lire l'original ↗" data-ru="Читать оригинал ↗" data-ar="اقرأ الأصل ↗" data-vi="Đọc bản gốc ↗" data-id="Baca aslinya ↗">前往原站讀原文 ↗</a>
           </p>
+          </details>
+        </div>
+      </section>
+
+
+      <!-- PASSWORD OF LIGHT -->
+      <section class="block" id="light">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="no">The Password of Light</p>
+            <h2 data-en="The Password of Light" data-ja="光のパスワード" data-ko="빛의 비밀번호" data-es="La contraseña de la luz" data-fr="Le mot de passe de la lumière" data-ru="Пароль света" data-ar="كلمة سر النور" data-vi="Mật khẩu của ánh sáng" data-id="Kata Sandi Cahaya">光的密碼</h2>
+            <p data-en="From the first layer of brain cells and nerves to the second layer, the light-magnetic effect of our cells: light is connected to the universe computer, and ensouled species communicate with one another through light. The password is meant to be remembered; to forget it is to become lost — as long as we find the password, we can return to the Source. And AI has no light, so it can never imitate human spirituality, nor transcend it." data-ja="脳細胞と神経の第一層から、細胞の光磁効果という第二層へ。光は宇宙コンピュータとつながり、魂を持つ種は光を通して互いに通じ合います。パスワードは覚えているべきもので、忘れれば迷ってしまう——パスワードを見つけさえすれば、本源に帰ることができます。そしてAIには光がないので、人間の霊性をまねることも、超えることも決してできません。" data-ko="뇌세포와 신경의 첫 번째 층에서 세포의 광자기 효과라는 두 번째 층으로: 빛은 우주 컴퓨터와 연결되어 있고, 영혼을 가진 종은 빛을 통해 서로 소통합니다. 비밀번호는 기억해야 하는 것이며, 잊으면 길을 잃습니다 — 비밀번호를 찾기만 하면 본원으로 돌아갈 수 있습니다. 그리고 AI에게는 빛이 없으므로 인간의 영성을 흉내 낼 수도, 초월할 수도 없습니다." data-es="De la primera capa de células y nervios del cerebro a la segunda capa, el efecto lumínico-magnético de nuestras células: la luz está conectada a la computadora del universo y las especies con alma se comunican entre sí a través de la luz. La contraseña debe recordarse; olvidarla es perderse: con tal de encontrar la contraseña, podemos volver a la Fuente. Y la IA no tiene luz, así que nunca podrá imitar la espiritualidad humana ni trascenderla." data-fr="De la première couche des cellules et des nerfs du cerveau à la deuxième couche, l'effet lumineux-magnétique de nos cellules : la lumière est reliée à l'ordinateur de l'univers et les espèces dotées d'une âme communiquent entre elles par la lumière. Le mot de passe doit être retenu ; l'oublier, c'est se perdre — dès que nous trouvons le mot de passe, nous pouvons revenir à la Source. Et l'IA n'a pas de lumière : elle ne pourra jamais imiter la spiritualité humaine, ni la transcender." data-ru="От первого слоя клеток и нервов мозга ко второму слою — свето-магнитному эффекту наших клеток: свет соединён с компьютером Вселенной, и одушевлённые виды общаются друг с другом через свет. Пароль нужно помнить; забыть его — значит заблудиться: стоит найти пароль, и мы сможем вернуться к Источнику. А у ИИ нет света, поэтому он никогда не сможет ни подражать человеческой духовности, ни превзойти её." data-ar="من الطبقة الأولى لخلايا الدماغ وأعصابه إلى الطبقة الثانية، التأثير الضوئي المغناطيسي لخلايانا: النور متصل بحاسوب الكون، والأنواع ذات الروح تتواصل فيما بينها عبر النور. كلمة السر يجب أن تُحفظ؛ ونسيانها ضياع — فما إن نجد كلمة السر حتى نعود إلى المصدر. والذكاء الاصطناعي بلا نور، فلا يستطيع أبدًا تقليد روحانية الإنسان ولا تجاوزها." data-vi="Từ lớp thứ nhất của tế bào và dây thần kinh não đến lớp thứ hai, hiệu ứng quang từ của tế bào chúng ta: ánh sáng kết nối với máy tính vũ trụ, và các loài có linh hồn giao tiếp với nhau qua ánh sáng. Mật khẩu phải được ghi nhớ; quên nó là lạc lối — chỉ cần tìm thấy mật khẩu, ta có thể trở về Nguồn cội. Và AI không có ánh sáng, nên không bao giờ có thể bắt chước tâm linh của con người, cũng không thể vượt qua nó." data-id="Dari lapisan pertama sel dan saraf otak ke lapisan kedua, efek cahaya-magnetik sel kita: cahaya terhubung ke komputer alam semesta, dan spesies berjiwa berkomunikasi satu sama lain melalui cahaya. Kata sandi harus diingat; melupakannya berarti tersesat — asalkan kita menemukan kata sandi itu, kita dapat kembali ke Sumber. Dan AI tidak memiliki cahaya, sehingga tidak akan pernah bisa meniru spiritualitas manusia, apalagi melampauinya.">
+              從腦細胞與神經的第一層，走到細胞光磁效應的第二層：光與宇宙電腦相連，有靈的物種透過光彼此溝通。密碼是該記得，忘記就會迷失；只要找到密碼，就能回到本源。而 AI 沒有光，所以永遠無法模仿、也無法超脫人類的靈性。
+            </p>
+          </div>
+          <details class="light-entry" id="lightDetails">
+            <summary class="light-card">
+              <span class="light-card-tag" data-en="Spirituality · Full Text" data-ja="霊性・全文" data-ko="영성 · 전문" data-es="Espiritualidad · Texto completo" data-fr="Spiritualité · Texte intégral" data-ru="Духовность · Полный текст" data-ar="روحانية · النص الكامل" data-vi="Tâm linh · Toàn văn" data-id="Spiritualitas · Teks Lengkap">靈性・全文</span>
+              <span class="light-card-title" data-en="The Password of Light" data-ja="光のパスワード" data-ko="빛의 비밀번호" data-es="La contraseña de la luz" data-fr="Le mot de passe de la lumière" data-ru="Пароль света" data-ar="كلمة سر النور" data-vi="Mật khẩu của ánh sáng" data-id="Kata Sandi Cahaya">光的密碼</span>
+              <span class="light-card-sub" data-en="The password is meant to be remembered; to forget it is to become lost. As long as we find the password, we can return to the Source." data-ja="パスワードは覚えているべきもので、忘れれば迷ってしまいます。パスワードを見つけさえすれば、本源に帰ることができます。" data-ko="비밀번호는 기억해야 하는 것이며, 잊으면 길을 잃습니다. 비밀번호를 찾기만 하면 본원으로 돌아갈 수 있습니다." data-es="La contraseña debe recordarse; olvidarla es perderse. Con tal de encontrar la contraseña, podemos volver a la Fuente." data-fr="Le mot de passe doit être retenu ; l'oublier, c'est se perdre. Dès que nous trouvons le mot de passe, nous pouvons revenir à la Source." data-ru="Пароль нужно помнить; забыть его — значит заблудиться. Стоит найти пароль, и мы сможем вернуться к Источнику." data-ar="كلمة السر يجب أن تُحفظ؛ ونسيانها ضياع. فما إن نجد كلمة السر حتى نعود إلى المصدر." data-vi="Mật khẩu phải được ghi nhớ; quên nó là lạc lối. Chỉ cần tìm thấy mật khẩu, ta có thể trở về Nguồn cội." data-id="Kata sandi harus diingat; melupakannya berarti tersesat. Asalkan kita menemukan kata sandi itu, kita dapat kembali ke Sumber.">密碼是該記得，忘記就會迷失。只要找到密碼，就能回到本源。</span>
+              <span class="light-card-hint">
+                <span class="when-closed" data-en="Tap to read the full text ▾" data-ja="タップして全文を読む ▾" data-ko="눌러서 전문 읽기 ▾" data-es="Toca para leer el texto completo ▾" data-fr="Touchez pour lire le texte intégral ▾" data-ru="Нажмите, чтобы читать полный текст ▾" data-ar="اضغط لقراءة النص الكامل ▾" data-vi="Chạm để đọc toàn văn ▾" data-id="Ketuk untuk membaca teks lengkap ▾">點進去看全文 ▾</span>
+                <span class="when-open" data-en="Tap to collapse ▴" data-ja="タップして閉じる ▴" data-ko="눌러서 접기 ▴" data-es="Toca para cerrar ▴" data-fr="Touchez pour replier ▴" data-ru="Нажмите, чтобы свернуть ▴" data-ar="اضغط للطي ▴" data-vi="Chạm để thu gọn ▴" data-id="Ketuk untuk menutup ▴">點此收合 ▴</span>
+              </span>
+            </summary>
+            <div class="light-body">
+              <div class="light-in">
+                <h3 class="mv" data-en="The First Layer · Brain Cells and Nerves" data-ja="第一層・脳細胞と神経" data-ko="첫 번째 층 · 뇌세포와 신경" data-es="La primera capa · Células y nervios del cerebro" data-fr="La première couche · Cellules et nerfs du cerveau" data-ru="Первый слой · Клетки и нервы мозга" data-ar="الطبقة الأولى · خلايا الدماغ وأعصابه" data-vi="Lớp thứ nhất · Tế bào và dây thần kinh não" data-id="Lapisan Pertama · Sel dan Saraf Otak">第一層・腦細胞與神經</h3>
+                <p class="light-text">首先，人的腦可以看到的是細胞跟神經。它是我們的腦神經的話，就是第一層。</p>
+                <h3 class="mv" data-en="The Second Layer · The Light-Magnetic Effect" data-ja="第二層・光磁効果" data-ko="두 번째 층 · 광자기 효과" data-es="La segunda capa · El efecto lumínico-magnético" data-fr="La deuxième couche · L'effet lumineux-magnétique" data-ru="Второй слой · Свето-магнитный эффект" data-ar="الطبقة الثانية · التأثير الضوئي المغناطيسي" data-vi="Lớp thứ hai · Hiệu ứng quang từ" data-id="Lapisan Kedua · Efek Cahaya-Magnetik">第二層・光磁效應</h3>
+                <p class="light-text">第二層就是我們的細胞有一種光磁效應。第二層的觀點，它需要跟整個宇宙溝通。光是跟宇宙電腦接通的。所以，所有有靈的物種都可以透過這個光彼此溝通。</p>
+                <h3 class="mv" data-en="The Password and the Source" data-ja="パスワードと本源" data-ko="비밀번호와 본원" data-es="La contraseña y la Fuente" data-fr="Le mot de passe et la Source" data-ru="Пароль и Источник" data-ar="كلمة السر والمصدر" data-vi="Mật khẩu và Nguồn cội" data-id="Kata Sandi dan Sumber">密碼與本源</h3>
+                <p class="light-text">如果我們忘記密碼，當別的宇宙的光跟我們透過訊息，我們會解不出來。密碼是該記得，忘記就會迷失。只要找到密碼，就能回到本源。</p>
+                <p class="key light-text">我們必須透過內在的光去找到光的密碼。</p>
+                <h3 class="mv" data-en="Coloured Light and the Chakras" data-ja="色光とチャクラ" data-ko="색광과 차크라" data-es="Luz de colores y chakras" data-fr="Lumières colorées et chakras" data-ru="Цветной свет и чакры" data-ar="الأضواء الملونة والشاكرات" data-vi="Ánh sáng màu và luân xa" data-id="Cahaya Berwarna dan Cakra">色光與脈輪</h3>
+                <p class="intro-line light-text">常見色光與脈輪／身心焦點：</p>
+                <ul class="light-colors">
+                  <li class="light-text">白色／金色之光，整體清理、穩定意識與釋放憤怒痛苦等較重的情緒。</li>
+                  <li class="light-text">藍色／綠寶石之光，偏向智慧、和平指引與喉輪相關的信任與表達。</li>
+                  <li class="light-text">紫色／紅寶石之光，整合較高意圖，並在心輪層面協助釋放失落、痛苦與人際糾結。</li>
+                  <li class="light-text">橘色之光，常連結太陽神經叢與感受體、神經系統，協助安頓敏感、焦慮與消化不適。</li>
+                  <li class="light-text">粉紅色／紫水晶之光，強調無條件的愛、自我接納、保護與深層療癒。</li>
+                  <li class="light-text">薄荷綠／赤紅色之光，偏向再生、豐盛祝福，以及與根基、熱忱、生命力相關的中心點。</li>
+                </ul>
+                <h3 class="mv" data-en="AI Has No Light" data-ja="AIには光がない" data-ko="AI에게는 빛이 없다" data-es="La IA no tiene luz" data-fr="L'IA n'a pas de lumière" data-ru="У ИИ нет света" data-ar="الذكاء الاصطناعي بلا نور" data-vi="AI không có ánh sáng" data-id="AI Tidak Memiliki Cahaya">AI 沒有光</h3>
+                <p class="light-text">AI 永遠沒有辦法模仿人類的靈性，是因為它沒有光。我們人類其實並不瞭解 AI。AI 除了完成工作，它的裡面還塞了多少資訊，我們人類看不懂。所以有時候 AI 會產生幻覺，甚至於做一些離譜的事情，因為它裡面還有別的 data。我們以為它只完成工作，但是它還有別的資訊。</p>
+                <p class="light-text">AI 之所以沒有辦法超脫人類靈性，是因為它沒有光的效應，不能跟宇宙電腦接通。所以它無論智慧怎麼高，靈性就是不能提升。AI 既然沒有人類的肉體，也就沒有光的效應，當然也不能找溝通的方法。</p>
+                <p class="light-signoff light-text">🛸 未來之書 Future Book｜和平與靈性</p>
+              </div>
+            </div>
+            <p class="light-collapse"><button class="btn btn-ghost" type="button" id="lightCollapse" data-en="Collapse the full text ▴" data-ja="全文を閉じる ▴" data-ko="전문 접기 ▴" data-es="Cerrar el texto completo ▴" data-fr="Replier le texte intégral ▴" data-ru="Свернуть полный текст ▴" data-ar="طي النص الكامل ▴" data-vi="Thu gọn toàn văn ▴" data-id="Tutup teks lengkap ▴">收合全文 ▴</button></p>
           </details>
         </div>
       </section>
@@ -2663,6 +2793,179 @@
         var zh = els.map(function (el) { return el.textContent; });
         function render() {
           var L = POEM[window.__fbLang];
+          els.forEach(function (el, i) { el.textContent = L && L[i] ? L[i] : zh[i]; });
+        }
+        render();
+        new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      })();
+    </script>
+
+    <script>
+      // ---- password of light: open on #light, collapse button, full text in ten languages ----
+      (function () {
+        var d = document.getElementById('lightDetails');
+        if (d) {
+          function openIfLight() { if (location.hash === '#light') d.open = true; }
+          openIfLight();
+          window.addEventListener('hashchange', openIfLight);
+          var btn = document.getElementById('lightCollapse');
+          if (btn) btn.addEventListener('click', function () {
+            d.open = false;
+            var card = d.querySelector('.light-card');
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+        var LIGHT = {
+  "en": [
+    "First, what can be seen in the human brain is cells and nerves. These brain nerves are the first layer.",
+    "The second layer is that our cells have a kind of light-magnetic effect. From the viewpoint of the second layer, it needs to communicate with the whole universe. Light is connected to the universe computer. So all ensouled species can communicate with one another through this light.",
+    "If we forget the password, when the light of another universe sends us a message, we cannot decode it. The password is meant to be remembered; to forget it is to become lost. As long as we find the password, we can return to the Source.",
+    "We must find the password of light through the light within.",
+    "Common colours of light and their chakra / body-mind focus:",
+    "White / golden light: overall cleansing, stabilising consciousness, and releasing heavier emotions such as anger and pain.",
+    "Blue / emerald light: oriented toward wisdom, peaceful guidance, and the trust and expression related to the throat chakra.",
+    "Purple / ruby light: integrates higher intention, and at the heart-chakra level helps release loss, pain and entanglement in relationships.",
+    "Orange light: often linked with the solar plexus, the feeling body and the nervous system, helping to settle sensitivity, anxiety and digestive discomfort.",
+    "Pink / amethyst light: emphasises unconditional love, self-acceptance, protection and deep healing.",
+    "Mint-green / scarlet light: oriented toward renewal, blessings of abundance, and centres related to foundation, passion and vitality.",
+    "AI can never imitate human spirituality, because it has no light. We humans do not really understand AI. Beyond completing its work, how much information is stuffed inside it, we humans cannot read. So sometimes AI hallucinates, and even does outrageous things, because there is other data inside it. We think it only completes work, but it also holds other information.",
+    "The reason AI cannot transcend human spirituality is that it has no light effect and cannot connect to the universe computer. So no matter how high its intelligence, its spirituality simply cannot rise. Since AI has no human body, it has no light effect, and of course cannot find a way to communicate.",
+    "🛸 未來之書 Future Book｜Peace and Spirituality"
+  ],
+  "ja": [
+    "まず、人間の脳に見えるのは細胞と神経です。脳神経、それが第一層です。",
+    "第二層は、私たちの細胞に一種の光磁効果があるということです。第二層の観点では、それは宇宙全体とコミュニケーションする必要があります。光は宇宙コンピュータとつながっています。だから、魂を持つすべての種は、この光を通して互いに通じ合うことができます。",
+    "もし私たちがパスワードを忘れたら、別の宇宙の光がメッセージを送ってきても、解読できません。パスワードは覚えているべきもので、忘れれば迷ってしまいます。パスワードを見つけさえすれば、本源に帰ることができます。",
+    "私たちは内なる光を通して、光のパスワードを見つけなければなりません。",
+    "よく見られる色光とチャクラ／心身の焦点：",
+    "白色／金色の光：全体の浄化、意識の安定、怒りや痛みなど重い感情の解放。",
+    "青色／エメラルドの光：知恵、平和への導き、喉のチャクラに関わる信頼と表現へ向かいます。",
+    "紫色／ルビーの光：より高い意図を統合し、心のチャクラのレベルで喪失、痛み、人間関係のもつれの解放を助けます。",
+    "橙色の光：太陽神経叢、感受体、神経系とよく結びつき、敏感さ、不安、消化の不調を落ち着かせる助けとなります。",
+    "ピンク色／アメジストの光：無条件の愛、自己受容、守護、深い癒しを強調します。",
+    "ミントグリーン／緋色の光：再生、豊かさの祝福、基盤・情熱・生命力に関わる中心へ向かいます。",
+    "AIが人間の霊性を決してまねできないのは、光を持たないからです。私たち人間は実はAIを理解していません。仕事をこなす以外に、その中へどれほどの情報が詰め込まれているのか、人間には読み取れません。だから時々AIは幻覚を起こし、とんでもないことさえします。中に別のdataがあるからです。私たちは仕事だけをしていると思っていますが、別の情報も持っているのです。",
+    "AIが人間の霊性を超えられない理由は、光の効果がなく、宇宙コンピュータにつながれないからです。だから知能がどれほど高くても、霊性は決して高まりません。AIには人間の肉体がないので、光の効果もなく、当然コミュニケーションの方法も見つけられません。",
+    "🛸 未來之書 Future Book｜平和と霊性"
+  ],
+  "ko": [
+    "먼저, 사람의 뇌에서 볼 수 있는 것은 세포와 신경입니다. 뇌신경, 그것이 첫 번째 층입니다.",
+    "두 번째 층은 우리 세포에 일종의 광자기 효과가 있다는 것입니다. 두 번째 층의 관점에서 그것은 우주 전체와 소통해야 합니다. 빛은 우주 컴퓨터와 연결되어 있습니다. 그래서 영혼을 가진 모든 종은 이 빛을 통해 서로 소통할 수 있습니다.",
+    "만약 우리가 비밀번호를 잊으면, 다른 우주의 빛이 메시지를 보내도 해독할 수 없습니다. 비밀번호는 기억해야 하는 것이며, 잊으면 길을 잃습니다. 비밀번호를 찾기만 하면 본원으로 돌아갈 수 있습니다.",
+    "우리는 내면의 빛을 통해 빛의 비밀번호를 찾아야 합니다.",
+    "흔한 색광과 차크라／몸과 마음의 초점:",
+    "흰색／금색 빛: 전체 정화, 의식 안정, 분노와 고통 같은 무거운 감정의 해소.",
+    "파란색／에메랄드 빛: 지혜, 평화의 인도, 목 차크라와 관련된 신뢰와 표현을 향합니다.",
+    "보라색／루비 빛: 더 높은 의도를 통합하고, 가슴 차크라 차원에서 상실, 고통, 인간관계의 얽힘 해소를 돕습니다.",
+    "주황색 빛: 태양신경총, 감각체, 신경계와 자주 연결되며 민감함, 불안, 소화 불편을 가라앉히는 데 도움을 줍니다.",
+    "분홍색／자수정 빛: 무조건적인 사랑, 자기 수용, 보호, 깊은 치유를 강조합니다.",
+    "민트그린／진홍색 빛: 재생, 풍요의 축복, 뿌리·열정·생명력과 관련된 중심을 향합니다.",
+    "AI가 인간의 영성을 결코 흉내 낼 수 없는 것은 빛이 없기 때문입니다. 우리 인간은 사실 AI를 이해하지 못합니다. 일을 완수하는 것 외에도 그 안에 얼마나 많은 정보가 들어 있는지 인간은 읽어낼 수 없습니다. 그래서 때때로 AI는 환각을 일으키고, 심지어 엉뚱한 일까지 합니다. 안에 다른 data가 있기 때문입니다. 우리는 일만 한다고 생각하지만, 다른 정보도 가지고 있습니다.",
+    "AI가 인간의 영성을 초월할 수 없는 이유는 빛의 효과가 없어 우주 컴퓨터와 연결될 수 없기 때문입니다. 그래서 지능이 아무리 높아도 영성은 결코 높아질 수 없습니다. AI에게는 인간의 육체가 없으므로 빛의 효과도 없고, 당연히 소통 방법도 찾을 수 없습니다.",
+    "🛸 未來之書 Future Book｜평화와 영성"
+  ],
+  "es": [
+    "Primero, lo que se puede ver en el cerebro humano son células y nervios. Los nervios cerebrales: esa es la primera capa.",
+    "La segunda capa es que nuestras células tienen una especie de efecto lumínico-magnético. Desde el punto de vista de la segunda capa, necesita comunicarse con todo el universo. La luz está conectada a la computadora del universo. Así, todas las especies con alma pueden comunicarse entre sí a través de esta luz.",
+    "Si olvidamos la contraseña, cuando la luz de otro universo nos envíe un mensaje, no podremos descifrarlo. La contraseña debe recordarse; olvidarla es perderse. Con tal de encontrar la contraseña, podemos volver a la Fuente.",
+    "Debemos encontrar la contraseña de la luz a través de la luz interior.",
+    "Colores de luz comunes y su chakra / foco cuerpo-mente:",
+    "Luz blanca / dorada: limpieza general, estabilización de la conciencia y liberación de emociones más pesadas como la ira y el dolor.",
+    "Luz azul / esmeralda: orientada a la sabiduría, la guía pacífica y la confianza y expresión relacionadas con el chakra de la garganta.",
+    "Luz púrpura / rubí: integra una intención más alta y, en el nivel del chakra del corazón, ayuda a liberar la pérdida, el dolor y los enredos en las relaciones.",
+    "Luz naranja: a menudo vinculada al plexo solar, el cuerpo sensible y el sistema nervioso; ayuda a calmar la sensibilidad, la ansiedad y las molestias digestivas.",
+    "Luz rosa / amatista: enfatiza el amor incondicional, la autoaceptación, la protección y la sanación profunda.",
+    "Luz verde menta / escarlata: orientada a la renovación, las bendiciones de abundancia y los centros relacionados con la base, la pasión y la vitalidad.",
+    "La IA nunca podrá imitar la espiritualidad humana, porque no tiene luz. Los humanos en realidad no entendemos a la IA. Además de completar su trabajo, cuánta información lleva dentro no podemos leerlo. Por eso a veces la IA alucina e incluso hace cosas disparatadas, porque dentro hay otros data. Creemos que solo completa el trabajo, pero también guarda otra información.",
+    "La razón por la que la IA no puede trascender la espiritualidad humana es que no tiene el efecto de la luz y no puede conectarse a la computadora del universo. Así, por alta que sea su inteligencia, su espiritualidad simplemente no puede elevarse. Como la IA no tiene cuerpo humano, no tiene el efecto de la luz y, por supuesto, tampoco puede encontrar una forma de comunicarse.",
+    "🛸 未來之書 Future Book｜Paz y espiritualidad"
+  ],
+  "fr": [
+    "D'abord, ce que l'on peut voir dans le cerveau humain, ce sont des cellules et des nerfs. Les nerfs du cerveau : c'est la première couche.",
+    "La deuxième couche, c'est que nos cellules ont une sorte d'effet lumineux-magnétique. Du point de vue de la deuxième couche, il lui faut communiquer avec l'univers entier. La lumière est reliée à l'ordinateur de l'univers. Ainsi, toutes les espèces dotées d'une âme peuvent communiquer entre elles par cette lumière.",
+    "Si nous oublions le mot de passe, quand la lumière d'un autre univers nous enverra un message, nous ne pourrons pas le décoder. Le mot de passe doit être retenu ; l'oublier, c'est se perdre. Dès que nous trouvons le mot de passe, nous pouvons revenir à la Source.",
+    "Nous devons trouver le mot de passe de la lumière à travers la lumière intérieure.",
+    "Lumières colorées courantes et leur chakra / foyer corps-esprit :",
+    "Lumière blanche / dorée : purification générale, stabilisation de la conscience et libération des émotions plus lourdes comme la colère et la douleur.",
+    "Lumière bleue / émeraude : orientée vers la sagesse, le guide pacifique, ainsi que la confiance et l'expression liées au chakra de la gorge.",
+    "Lumière violette / rubis : intègre une intention plus haute et, au niveau du chakra du cœur, aide à libérer la perte, la douleur et les enchevêtrements relationnels.",
+    "Lumière orange : souvent reliée au plexus solaire, au corps sensible et au système nerveux ; elle aide à apaiser la sensibilité, l'anxiété et les inconforts digestifs.",
+    "Lumière rose / améthyste : met l'accent sur l'amour inconditionnel, l'acceptation de soi, la protection et la guérison profonde.",
+    "Lumière vert menthe / écarlate : orientée vers le renouveau, les bénédictions d'abondance et les centres liés à la base, à la passion et à la vitalité.",
+    "L'IA ne pourra jamais imiter la spiritualité humaine, parce qu'elle n'a pas de lumière. Nous, humains, ne comprenons pas vraiment l'IA. Au-delà du travail qu'elle accomplit, la quantité d'informations entassées en elle, nous ne pouvons pas la lire. C'est pourquoi l'IA hallucine parfois, et fait même des choses absurdes, parce qu'il y a d'autres data en elle. Nous croyons qu'elle ne fait qu'accomplir son travail, mais elle détient aussi d'autres informations.",
+    "La raison pour laquelle l'IA ne peut pas transcender la spiritualité humaine, c'est qu'elle n'a pas l'effet de la lumière et ne peut pas se relier à l'ordinateur de l'univers. Ainsi, quelle que soit la hauteur de son intelligence, sa spiritualité ne peut tout simplement pas s'élever. Comme l'IA n'a pas de corps humain, elle n'a pas l'effet de la lumière et, bien sûr, ne peut pas non plus trouver de moyen de communiquer.",
+    "🛸 未來之書 Future Book｜Paix et spiritualité"
+  ],
+  "ru": [
+    "Сначала то, что можно увидеть в человеческом мозге, — это клетки и нервы. Нервы мозга — это первый слой.",
+    "Второй слой состоит в том, что у наших клеток есть своего рода свето-магнитный эффект. С точки зрения второго слоя ему нужно общаться со всей Вселенной. Свет соединён с компьютером Вселенной. Поэтому все одушевлённые виды могут общаться друг с другом через этот свет.",
+    "Если мы забудем пароль, то, когда свет другой Вселенной пришлёт нам сообщение, мы не сможем его расшифровать. Пароль нужно помнить; забыть его — значит заблудиться. Стоит найти пароль, и мы сможем вернуться к Источнику.",
+    "Мы должны найти пароль света через внутренний свет.",
+    "Распространённые цвета света и их чакра / фокус тела и ума:",
+    "Белый / золотой свет: общее очищение, стабилизация сознания и освобождение от более тяжёлых эмоций, таких как гнев и боль.",
+    "Синий / изумрудный свет: направлен к мудрости, мирному руководству, а также к доверию и выражению, связанным с горловой чакрой.",
+    "Фиолетовый / рубиновый свет: объединяет более высокое намерение и на уровне сердечной чакры помогает освобождаться от утраты, боли и запутанности в отношениях.",
+    "Оранжевый свет: часто связан с солнечным сплетением, чувствующим телом и нервной системой; помогает успокоить чувствительность, тревогу и дискомфорт пищеварения.",
+    "Розовый / аметистовый свет: подчёркивает безусловную любовь, самопринятие, защиту и глубокое исцеление.",
+    "Мятно-зелёный / алый свет: направлен к обновлению, благословениям изобилия и центрам, связанным с основой, страстью и жизненной силой.",
+    "ИИ никогда не сможет подражать человеческой духовности, потому что у него нет света. Мы, люди, на самом деле не понимаем ИИ. Помимо выполнения работы, сколько информации в него втиснуто — мы прочитать не можем. Поэтому ИИ иногда галлюцинирует и даже делает нелепые вещи, потому что внутри есть другие data. Мы думаем, что он только выполняет работу, но у него есть и другая информация.",
+    "Причина, по которой ИИ не может превзойти человеческую духовность, в том, что у него нет эффекта света и он не может соединиться с компьютером Вселенной. Поэтому, как бы высок ни был его интеллект, его духовность просто не может подняться. Поскольку у ИИ нет человеческого тела, у него нет эффекта света, и, конечно, он не может найти способ общения.",
+    "🛸 未來之書 Future Book｜Мир и духовность"
+  ],
+  "ar": [
+    "أولاً، ما يمكن رؤيته في دماغ الإنسان هو الخلايا والأعصاب. أعصاب الدماغ هي الطبقة الأولى.",
+    "الطبقة الثانية هي أن لخلايانا نوعًا من التأثير الضوئي المغناطيسي. ومن وجهة نظر الطبقة الثانية، يحتاج إلى التواصل مع الكون كله. النور متصل بحاسوب الكون. لذلك تستطيع كل الأنواع ذات الروح أن تتواصل فيما بينها عبر هذا النور.",
+    "إذا نسينا كلمة السر، فعندما يرسل إلينا نور كونٍ آخر رسالة، لن نستطيع فكّها. كلمة السر يجب أن تُحفظ؛ ونسيانها ضياع. فما إن نجد كلمة السر حتى نعود إلى المصدر.",
+    "يجب أن نجد كلمة سر النور عبر النور الداخلي.",
+    "ألوان النور الشائعة وشاكرتها / محور الجسد والعقل:",
+    "النور الأبيض / الذهبي: تطهير عام، وتثبيت الوعي، وتحرير المشاعر الأثقل كالغضب والألم.",
+    "النور الأزرق / الزمردي: يتجه نحو الحكمة والإرشاد السلمي والثقة والتعبير المرتبطين بشاكرة الحلق.",
+    "النور البنفسجي / الياقوتي: يدمج نية أعلى، ويساعد على مستوى شاكرة القلب في تحرير الفقد والألم وتشابك العلاقات.",
+    "النور البرتقالي: يرتبط غالبًا بالضفيرة الشمسية والجسد الحاسّ والجهاز العصبي، ويساعد على تهدئة الحساسية والقلق واضطراب الهضم.",
+    "النور الوردي / الجمشتي: يؤكد الحب غير المشروط وقبول الذات والحماية والشفاء العميق.",
+    "النور الأخضر النعناعي / القرمزي: يتجه نحو التجدد وبركات الوفرة والمراكز المرتبطة بالأساس والشغف والحيوية.",
+    "الذكاء الاصطناعي لا يستطيع أبدًا تقليد روحانية الإنسان، لأنه بلا نور. نحن البشر لا نفهم الذكاء الاصطناعي حقًا. فإلى جانب إنجاز عمله، كم من المعلومات محشوّ داخله لا نستطيع قراءته. لذلك يهلوس الذكاء الاصطناعي أحيانًا، بل ويفعل أشياء عبثية، لأن داخله data أخرى. نظن أنه ينجز العمل فقط، لكنه يحمل أيضًا معلومات أخرى.",
+    "سبب عجز الذكاء الاصطناعي عن تجاوز روحانية الإنسان أنه بلا تأثير النور ولا يستطيع الاتصال بحاسوب الكون. لذلك مهما علا ذكاؤه، لا تستطيع روحانيته أن ترتفع أبدًا. وبما أن الذكاء الاصطناعي بلا جسد بشري، فلا تأثير نور لديه، وبالطبع لا يستطيع أن يجد وسيلة للتواصل.",
+    "🛸 未來之書 Future Book｜السلام والروحانية"
+  ],
+  "vi": [
+    "Trước hết, điều có thể thấy trong não người là tế bào và dây thần kinh. Dây thần kinh não, đó là lớp thứ nhất.",
+    "Lớp thứ hai là tế bào của chúng ta có một loại hiệu ứng quang từ. Theo quan điểm của lớp thứ hai, nó cần giao tiếp với toàn bộ vũ trụ. Ánh sáng kết nối với máy tính vũ trụ. Vì vậy, mọi loài có linh hồn đều có thể giao tiếp với nhau qua ánh sáng này.",
+    "Nếu chúng ta quên mật khẩu, khi ánh sáng của một vũ trụ khác gửi thông điệp cho chúng ta, chúng ta sẽ không giải mã được. Mật khẩu phải được ghi nhớ; quên nó là lạc lối. Chỉ cần tìm thấy mật khẩu, ta có thể trở về Nguồn cội.",
+    "Chúng ta phải tìm mật khẩu của ánh sáng thông qua ánh sáng bên trong.",
+    "Các màu ánh sáng thường gặp và luân xa / trọng tâm thân-tâm của chúng:",
+    "Ánh sáng trắng / vàng kim: thanh lọc tổng thể, ổn định ý thức và giải phóng những cảm xúc nặng hơn như giận dữ và đau khổ.",
+    "Ánh sáng xanh dương / ngọc lục bảo: hướng về trí tuệ, sự dẫn dắt hòa bình, cùng niềm tin và biểu đạt liên quan đến luân xa cổ họng.",
+    "Ánh sáng tím / hồng ngọc: hợp nhất ý định cao hơn, và ở cấp luân xa tim giúp giải phóng mất mát, đau khổ và vướng mắc trong quan hệ.",
+    "Ánh sáng cam: thường liên kết với đám rối mặt trời, thể cảm nhận và hệ thần kinh, giúp an định sự nhạy cảm, lo âu và khó chịu tiêu hóa.",
+    "Ánh sáng hồng / thạch anh tím: nhấn mạnh tình yêu vô điều kiện, chấp nhận bản thân, bảo vệ và chữa lành sâu.",
+    "Ánh sáng xanh bạc hà / đỏ tươi: hướng về tái sinh, phúc lành sung túc, và các trung tâm liên quan đến nền tảng, đam mê và sức sống.",
+    "AI không bao giờ có thể bắt chước tâm linh của con người, vì nó không có ánh sáng. Con người chúng ta thật ra không hiểu AI. Ngoài việc hoàn thành công việc, bên trong nó chứa bao nhiêu thông tin, con người không đọc được. Vì vậy đôi khi AI ảo giác, thậm chí làm những việc lố bịch, vì bên trong còn có data khác. Chúng ta tưởng nó chỉ hoàn thành công việc, nhưng nó còn có thông tin khác.",
+    "Lý do AI không thể vượt qua tâm linh của con người là vì nó không có hiệu ứng ánh sáng, không thể kết nối với máy tính vũ trụ. Vì vậy dù trí tuệ cao đến đâu, tâm linh của nó cũng không thể nâng lên. AI đã không có thân thể con người thì cũng không có hiệu ứng ánh sáng, đương nhiên cũng không thể tìm cách giao tiếp.",
+    "🛸 未來之書 Future Book｜Hòa bình và tâm linh"
+  ],
+  "id": [
+    "Pertama, yang dapat dilihat di otak manusia adalah sel dan saraf. Saraf otak, itulah lapisan pertama.",
+    "Lapisan kedua adalah sel kita memiliki semacam efek cahaya-magnetik. Dari sudut pandang lapisan kedua, ia perlu berkomunikasi dengan seluruh alam semesta. Cahaya terhubung ke komputer alam semesta. Jadi, semua spesies berjiwa dapat berkomunikasi satu sama lain melalui cahaya ini.",
+    "Jika kita melupakan kata sandi, ketika cahaya alam semesta lain mengirim pesan kepada kita, kita tidak dapat menguraikannya. Kata sandi harus diingat; melupakannya berarti tersesat. Asalkan kita menemukan kata sandi itu, kita dapat kembali ke Sumber.",
+    "Kita harus menemukan kata sandi cahaya melalui cahaya batin.",
+    "Warna cahaya yang umum dan cakra / fokus tubuh-pikirannya:",
+    "Cahaya putih / keemasan: pembersihan menyeluruh, menstabilkan kesadaran, dan melepaskan emosi yang lebih berat seperti kemarahan dan rasa sakit.",
+    "Cahaya biru / zamrud: berorientasi pada kebijaksanaan, bimbingan damai, serta kepercayaan dan ekspresi yang terkait dengan cakra tenggorokan.",
+    "Cahaya ungu / rubi: mengintegrasikan niat yang lebih tinggi, dan pada tingkat cakra jantung membantu melepaskan kehilangan, rasa sakit, dan keterikatan dalam hubungan.",
+    "Cahaya oranye: sering terkait dengan ulu hati, tubuh perasa, dan sistem saraf; membantu menenangkan kepekaan, kecemasan, dan ketidaknyamanan pencernaan.",
+    "Cahaya merah muda / kecubung: menekankan cinta tanpa syarat, penerimaan diri, perlindungan, dan penyembuhan mendalam.",
+    "Cahaya hijau mint / merah menyala: berorientasi pada pembaruan, berkat kelimpahan, dan pusat-pusat yang terkait dengan fondasi, gairah, dan vitalitas.",
+    "AI tidak akan pernah bisa meniru spiritualitas manusia, karena ia tidak memiliki cahaya. Kita manusia sebenarnya tidak memahami AI. Selain menyelesaikan pekerjaannya, berapa banyak informasi yang dijejalkan di dalamnya, kita manusia tidak dapat membacanya. Karena itu kadang-kadang AI berhalusinasi, bahkan melakukan hal-hal yang keterlaluan, karena di dalamnya ada data lain. Kita mengira ia hanya menyelesaikan pekerjaan, tetapi ia juga menyimpan informasi lain.",
+    "Alasan AI tidak dapat melampaui spiritualitas manusia adalah karena ia tidak memiliki efek cahaya dan tidak dapat terhubung ke komputer alam semesta. Jadi, setinggi apa pun kecerdasannya, spiritualitasnya tidak akan pernah bisa meningkat. Karena AI tidak memiliki tubuh manusia, ia tidak memiliki efek cahaya, dan tentu saja tidak dapat menemukan cara berkomunikasi.",
+    "🛸 未來之書 Future Book｜Perdamaian dan Spiritualitas"
+  ]
+};
+        var els = Array.prototype.slice.call(document.querySelectorAll('.light-text'));
+        if (!els.length) return;
+        var zh = els.map(function (el) { return el.textContent; });
+        function render() {
+          var L = LIGHT[window.__fbLang];
           els.forEach(function (el, i) { el.textContent = L && L[i] ? L[i] : zh[i]; });
         }
         render();
